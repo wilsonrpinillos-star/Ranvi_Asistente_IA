@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "perfil": {
+    "organizacion": "",
+    "pais": "CO",
+    "idioma": "es",
+    "tono_trabajo": "formal, cordial y concreto",
+    "tono_personal": "cercano y profesional"
+  },
+  "grupos": {
+    "trabajo": "Trabajo",
+    "emprendimiento": "Personal"
+  },
+  "equipo": {
+    "activo": false
+  },
+  "raiz_documentos": null,
+  "origenes": {
+    "descargas": null,
+    "escritorio": null
+  },
+  "edad_minima_minutos": 1,
+  "vigilancia": {
+    "activa": true,
+    "min_archivos": 3,
+    "horas_aviso": 4.0,
+    "revisar_cada_segundos": 30,
+    "recordar_minutos": 60,
+    "personaje": "Ranvi",
+    "mostrar_siempre": true
+  },
+  "carpeta_sin_destino": "_Bandeja_de_entrada/Por_clasificar",
+  "carpeta_duplicados": "_Duplicados_para_revisar",
+  "prefijo_version": "Ult_vs_",
+  "duplicados": "apartar",
+  "nombre_estandar": false,
+  "carpeta_registros": "_Registros",
+  "codigos_institucionales": "",
+  "carpetas_contenedoras": [],
+  "zonas_protegidas": [
+    "_Registros"
+  ],
+  "destinos_permitidos_en_zonas_protegidas": [],
+  "no_indexar": [
+    "_Registros",
+    "_Bandeja_de_entrada"
+  ],
+  "ignorar_nombres": [
+    ".*",
+    "~$*",
+    "*.crdownload",
+    "*.download",
+    "*.part",
+    "*.partial",
+    "*.tmp",
+    "Icon\r",
+    "Thumbs.db",
+    "desktop.ini"
+  ],
+  "ignorar_extensiones": [
+    ".dmg",
+    ".pkg",
+    ".app",
+    ".command",
+    ".sh",
+    ".webloc",
+    ".url",
+    ".alias",
+    ".lnk",
+    ".exe",
+    ".msi",
+    ".bat",
+    ".cmd"
+  ],
+  "reglas": [
+    {
+      "nombre": "Facturas y recibos",
+      "patron": "factura|recibo|invoice|receipt",
+      "destino": "Finanzas/Facturas_y_recibos"
+    },
+    {
+      "nombre": "Impuestos",
+      "patron": "declaracion.{0,3}renta|impuesto|tax[_ -]?return",
+      "destino": "Finanzas/Impuestos"
+    },
+    {
+      "nombre": "Contratos",
+      "patron": "contrato|contract|convenio|agreement",
+      "destino": "Contratos"
+    },
+    {
+      "nombre": "Hojas de vida",
+      "patron": "^hoja de vida|curriculum|\\bcv\\b|resume",
+      "destino": "Personas/Hojas_de_vida"
+    },
+    {
+      "nombre": "Actas y minutas",
+      "patron": "^acta[_ -]|minuta|meeting[_ -]?minutes",
+      "destino": "Reuniones/Actas"
+    },
+    {
+      "nombre": "Informes",
+      "patron": "^informe|^reporte|^report[_ -]",
+      "destino": "Informes"
+    },
+    {
+      "nombre": "Propuestas y cotizaciones",
+      "patron": "cotizacion|propuesta|proposal|quote",
+      "destino": "Propuestas"
+    },
+    {
+      "nombre": "Códigos de recuperación",
+      "patron": "recovery[-_ ]?codes|codigos? de recuperacion|backup[-_ ]codes",
+      "destino": "Seguridad"
+    },
+    {
+      "nombre": "Imágenes de WhatsApp",
+      "patron": "^whatsapp image",
+      "destino": "_Bandeja_de_entrada/Imagenes_WhatsApp"
+    },
+    {
+      "nombre": "Capturas de pantalla",
+      "patron": "^captura de pantalla|^screenshot|^screen shot|^captura",
+      "destino": "_Bandeja_de_entrada/Capturas_de_pantalla"
+    }
+  ],
+  "agenda": {
+    "trabajo": [
+      "exchange",
+      "outlook",
+      "office",
+      "microsoft",
+      "trabajo",
+      "work",
+      "laboral"
+    ],
+    "emprendimiento": [
+      "google",
+      "gmail",
+      "icloud",
+      "personal",
+      "yahoo"
+    ],
+    "ignorar": [
+      "festivo",
+      "holiday",
+      "feriado",
+      "cumpleanos",
+      "birthday",
+      "siri",
+      "sugerencias"
+    ]
+  },
+  "correos_por_responder": {
+    "dias_aviso": 3,
+    "dias_ventana": 30,
+    "ignorar_remitentes": [],
+    "ignorar_asuntos": [
+      "ha compartido",
+      "shared with you"
+    ]
+  },
+  "agenda_avisos": {
+    "minutos_antes": 15
+  },
+  "notas": {
+    "hora_reunion": "08:00"
+  },
+  "aprender": {
+    "dias_sin_uso": 30
+  }
+}

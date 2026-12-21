@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "raiz_documentos": "~/Documents",
+  "origenes": {
+    "descargas": "~/Downloads",
+    "escritorio": "~/Desktop"
+  },
+  "edad_minima_minutos": 1,
+  "vigilancia": {
+    "activa": true,
+    "min_archivos": 5,
+    "horas_aviso": 24.0,
+    "revisar_cada_segundos": 30,
+    "recordar_minutos": 60,
+    "personaje": "Ranvi",
+    "mostrar_siempre": true
+  },
+  "carpeta_sin_destino": "_Bandeja_de_entrada/Por_clasificar",
+  "carpeta_duplicados": "_Duplicados_para_revisar",
+  "prefijo_version": "Ult_vs_",
+  "duplicados": "apartar",
+  "nombre_estandar": false,
+  "carpeta_registros": "_Registros",
+  "codigos_institucionales": "^(ABCr|DEFr|GHIr|JKLr|MNOr)",
+  "zonas_protegidas": [
+    "Agente_Equipo",
+    "Herramienta_X",
+    "Notas Vault",
+    "Organizacion/08._Agente_Equipo",
+    "Personal/Laboratorio",
+    "_Registros"
+  ],
+  "destinos_permitidos_en_zonas_protegidas": [
+    "Personal/Laboratorio/Marca",
+    "Personal/Laboratorio/Negocio",
+    "Personal/Laboratorio/Aplicaciones/Recursos_Mi_Proyecto",
+    "Personal/Laboratorio/Aplicaciones/Recursos_Avatares"
+  ],
+  "no_indexar": [
+    "_Registros",
+    "_Bandeja_de_entrada"
+  ],
+  "ignorar_nombres": [
+    ".*",
+    "~$*",
+    "*.crdownload",
+    "*.download",
+    "*.part",
+    "*.partial",
+    "*.tmp",
+    "Icon\r"
+  ],
+  "ignorar_extensiones": [
+    ".dmg",
+    ".pkg",
+    ".app",
+    ".command",
+    ".sh",
+    ".webloc",
+    ".url",
+    ".alias",
+    ".lnk"
+  ],
+  "reglas": [
+    {
+      "nombre": "Nacido vivo",
+      "patron": "nacido vivo",
+      "destino": "Personal/Familia_y_Salud",
+      "activa": false
+    },
+    {
+      "nombre": "Documentos fiscales",
+      "patron": "tarjeta cif|residencia fiscal|declaracion.{0,3}renta|\\bdian\\b",
+      "destino": "Personal/Finanzas"
+    },
+    {
+      "nombre": "Códigos de recuperación",
+      "patron": "recovery[-_ ]?codes|codigos? de recuperacion|backup[-_ ]codes",
+      "destino": "Personal/Seguridad"
+    },
+    {
+      "nombre": "Hojas de vida",
+      "patron": "^hoja de vida|curriculum|\\bcv\\b",
+      "destino": "Organizacion/01._Gestion_Area/Hojas_de_vida"
+    },
+    {
+      "nombre": "Referencias de diseño (Ranvi)",
+      "patron": "^(brex|tomorro|ui)_design|manual[- _]de[- _]imagen",
+      "destino": "Personal/Laboratorio/Marca/Referencias_de_diseno"
+    },
+    {
+      "nombre": "Recursos Mi Semana (Ranvi)",
+      "patron": "mi_proyecto|mi-proyecto|^plantilla-tareas|^informe-agente|^informe-todo-el-equipo",
+      "destino": "Personal/Laboratorio/Aplicaciones/Recursos_Mi_Proyecto"
+    },
+    {
+      "nombre": "Sello CALIDAD",
+      "patron": "calidad|\\bsello\\b",
+      "destino": "Organizacion/01._Gestion_Area/Sello_Calidad"
+    },
+    {
+      "nombre": "Derechos de petición",
+      "patron": "derecho[ _]de[ _]peticion|derecho.{0,12}peticion",
+      "destino": "Organizacion/01._Gestion_Area/Comunicaciones/Derechos_de_Peticion"
+    },
+    {
+      "nombre": "Oficios y cartas",
+      "patron": "oficio|correspondencia de salida|comunicacion[_ ]enviada|^carta ",
+      "destino": "Organizacion/01._Gestion_Area/Comunicaciones/Oficios"
+    },
+    {
+      "nombre": "PROG",
+      "patron": "\\bprog\\b|^res088|resolucion prog",
+      "destino": "Organizacion/01._Gestion_Area/05._PROG"
+    },
+    {
+      "nombre": "Medición de impacto",
+      "patron": "teoria de cambio|medicion|\\bisu\\b|saber ?(pro|11)",
+      "destino": "Organizacion/01._Gestion_Area/02._Medicion_Impacto"
+    },
+    {
+      "nombre": "CAI / CADI / PAD",
+      "patron": "\\bcai\\b|cai[_ ]|[_ ]cai|\\bcadi\\b|reglamentacion pad|^pad[_ ]",
+      "destino": "Organizacion/01._Gestion_Area/04._Estrategia_Formacion_Seguimiento_CAI"
+    },
+    {
+      "nombre": "Documentos institucionales: planes y normas",
+      "patron": "plan rectoral|plan[_ ]de[_ ]desarrollo|disenando la u|^acuerdo[_ ]ca|^resolucion[- _]\\d|lineamientos|politica|estatuto|reglamento|bocm|constitucion",
+      "destino": "Organizacion/06._Doc_Institucionales_ORG"
+    },
+    {
+      "nombre": "Plan estratégico AREA",
+      "patron": "plan[_ ]estrategico",
+      "destino": "Organizacion/01._Gestion_Area/01._Plan_Estrategico_Accion"
+    },
+    {
+      "nombre": "Consejo Académico",
+      "patron": "consejo academico|cgcma",
+      "destino": "Organizacion/01._Gestion_Area/00._Consejo_Academico"
+    },
+    {
+      "nombre": "MODELO",
+      "patron": "\\bmodelo\\b",
+      "destino": "Organizacion/01._Gestion_Area/03._Aportes_MODELO"
+    },
+    {
+      "nombre": "Encuestas",
+      "patron": "encuesta",
+      "destino": "Organizacion/01._Gestion_Area/Encuestas_Institucionales"
+    },
+    {
+      "nombre": "Asesores y asignaciones",
+      "patron": "asesores|asignacion horas",
+      "destino": "Organizacion/01._Gestion_Area/Asesores_y_Asignaciones"
+    },
+    {
+      "nombre": "Seguimiento de procesos AREA",
+      "patron": "seguimiento procesos|seguimiento desarrollos",
+      "destino": "Organizacion/01._Gestion_Area/Seguimiento_Procesos"
+    },
+    {
+      "nombre": "Formatos del sistema de gestión",
+      "patron": "^\\d*\\.?(abc|defr|ghir|jklr|mnor)",
+      "destino": "Organizacion/01._Gestion_Area/Formatos_SGC"
+    },
+    {
+      "nombre": "Certificación: planes de mejora",
+      "patron": "planes? de mejora|plan_de_mejoramiento|^ajuste plan",
+      "destino": "Organizacion/04._Certificacion/Planes_Mejora_Certificacion"
+    },
+    {
+      "nombre": "Certificación: resoluciones",
+      "patron": "^r_0\\d+|^reso_|resolucion.{0,25}certificacion|certificacion_(institucional|lcs|sede)|renovacion.{0,20}certificacion|resoluciones_certificacion",
+      "destino": "Organizacion/04._Certificacion/Resoluciones_y_Actos"
+    },
+    {
+      "nombre": "Certificación: informes de pares",
+      "patron": "informes? (de )?pares|informe_pares|informe_ee|recomendaciones pares|informe ent",
+      "destino": "Organizacion/04._Certificacion/Informes Pares ENT"
+    },
+    {
+      "nombre": "Certificación: comentarios del Rector",
+      "patron": "comentarios del rector|respuesta_rector|respuesta al informe",
+      "destino": "Organizacion/04._Certificacion/Comentarios_Rector_informes_ENT"
+    },
+    {
+      "nombre": "Certificación: visitas",
+      "patron": "agenda.{0,20}visita|visita.{0,12}pares|simulacro|fechas.{0,12}visitas|lista de chequeo",
+      "destino": "Organizacion/04._Certificacion/2._Visitas_ENT"
+    },
+    {
+      "nombre": "Certificación: informes de autoevaluación",
+      "patron": "informe (de )?autoevaluacion",
+      "destino": "Organizacion/04._Certificacion/Informes_Autoevaluacion"
+    },
+    {
+      "nombre": "Certificación: seguimiento",
+      "patron": "seguimiento.{0,20}certificacion|estado.{0,5}certificacion",
+      "destino": "Organizacion/04._Certificacion/Seguimiento"
+    },
+    {
+      "nombre": "Certificación (general)",
+      "patron": "certificacion",
+      "destino": "Organizacion/04._Certificacion"
+    },
+    {
+      "nombre": "Registro calificado: completitud",
+      "patron": "completitud",
+      "destino": "Organizacion/02._Registro_Calificado/Completitud"
+    },
+    {
+      "nombre": "Registro calificado: posgrados nuevos",
+      "patron": "^dm[_ ]|documento maestro|viabilidad financiera|proyecto de acuerdo (esp|maestria|doctorado)|modelo acuerdo",
+      "destino": "Organizacion/02._Registro_Calificado/Posgrados_Nuevos_2026"
+    },
+    {
+      "nombre": "Registro calificado: oferta",
+      "patron": "oferta",
+      "destino": "Organizacion/02._Registro_Calificado/Oferta_y_Programas"
+    },
+    {
+      "nombre": "Registro calificado: enfermería",
+      "patron": "enfermeria",
+      "destino": "Organizacion/02._Registro_Calificado/Enfermeria"
+    },
+    {
+      "nombre": "Registro calificado: bases y radicaciones",
+      "patron": "radicacion|registro calificado|\\brc\\b",
+      "destino": "Organizacion/02._Registro_Calificado/Bases_y_Radicaciones"
+    },
+    {
+      "nombre": "Doctorado",
+      "patron": "tesis|doctorado|competitividad|bibliometr|vosviewer|tree of science",
+      "destino": "Doctorado 2023"
+    },
+    {
+      "nombre": "Imágenes de WhatsApp",
+      "patron": "^whatsapp image",
+      "destino": "_Bandeja_de_entrada/Imagenes_WhatsApp"
+    },
+    {
+      "nombre": "Capturas de pantalla",
+      "patron": "^captura de pantalla|^screenshot|^screen shot",
+      "destino": "_Bandeja_de_entrada/Capturas_de_pantalla"
+    }
+  ],
+  "agenda": {
+    "trabajo": [
+      "exchange",
+      "outlook",
+      "office",
+      "microsoft",
+      "organizacion",
+      "institucional",
+      "trabajo"
+    ],
+    "emprendimiento": [
+      "google",
+      "gmail",
+      "icloud",
+      "ranvi",
+      "emprendimiento",
+      "personal"
+    ],
+    "ignorar": [
+      "festivo",
+      "holiday",
+      "feriado",
+      "cumpleanos",
+      "birthday",
+      "siri",
+      "sugerencias"
+    ]
+  },
+  "correos_por_responder": {
+    "dias_aviso": 3,
+    "dias_ventana": 30,
+    "ignorar_remitentes": [
+      "integradoc",
+      "a un clic",
+      "sistema de gestion"
+    ],
+    "ignorar_asuntos": [
+      "ha compartido",
+      "shared with you",
+      "tarea proxima a vencer"
+    ]
+  },
+  "agenda_avisos": {
+    "minutos_antes": 15
+  },
+  "notas": {
+    "hora_reunion": "08:00"
+  },
+  "aprender": {
+    "dias_sin_uso": 30
+  },
+  "carpetas_contenedoras": [
+    "Organizacion"
+  ],
+  "perfil": {
+    "organizacion": "Organización de prueba",
+    "pais": "CO",
+    "configurado": true,
+    "tono_trabajo": "formal",
+    "tono_personal": "cercano"
+  },
+  "grupos": {
+    "trabajo": "Trabajo",
+    "emprendimiento": "Emprendimiento"
+  },
+  "equipo": {
+    "activo": true
+  }
+}

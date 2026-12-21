@@ -1,0 +1,28 @@
+name: pruebas
+on:
+  push:
+  pull_request:
+jobs:
+  motor:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    # Windows es beta: sus fallos se ven pero no bloquean mientras no haya una prueba real en ese sistema.
+    continue-on-error: ${{ matrix.os == 'windows-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Pruebas del motor
+        env:
+          PYTHONUTF8: "1"
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+  swift:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tipos de Swift
+        run: swiftc -typecheck host/{Modelo,Geometria,Personaje,RanviTrazos,IslaVista,Isla,Vigilante,Fuentes,Llavero}.swift host/main.swift -framework Cocoa -framework EventKit -framework ServiceManagement

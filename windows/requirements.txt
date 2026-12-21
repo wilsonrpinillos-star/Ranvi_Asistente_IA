@@ -1,0 +1,6 @@
+# Dependencias de Ranvi para Windows (el motor no necesita ninguna: solo biblioteca estándar de Python 3.9+)
+pywebview>=5.0        # ventana principal e isla (usa WebView2, que ya trae Windows 10/11)
+pystray>=0.19         # icono en la bandeja
+Pillow>=10.0          # dibuja el icono de la bandeja
+pywin32>=306          # Outlook (correo y calendario) por COM
+pypdf>=4.0            # texto de los PDF para encontrar plazos (opcional: sin él, los PDF no se leen)
