@@ -167,6 +167,7 @@ class TestClasificacion(Base):
 
 
 class TestPermisos(Base):
+    @unittest.skipIf(os.name == "nt", "chmod 0 no quita el permiso de lectura en Windows")
     def test_sin_permiso_de_lectura_explica_que_hacer(self):
         os.chmod(self.dl, 0)
         try:

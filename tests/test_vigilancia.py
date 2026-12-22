@@ -99,6 +99,7 @@ class TestNiveles(BaseV):
         vg.resumen(cfg, t0)
         self.assertEqual(vg.resumen(cfg, t0 + 9 * H)["nivel"], "desactivada")
 
+    @unittest.skipIf(os.name == "nt", "chmod 0 no quita el permiso de lectura en Windows")
     def test_sin_permiso_de_macos_se_informa(self):
         os.chmod(self.dl, 0)
         try:
