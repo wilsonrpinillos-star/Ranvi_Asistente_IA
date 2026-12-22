@@ -9,7 +9,9 @@
 <link rel="icon" type="image/png" href="marca/logos/18_favicon_sobre-oscuro-32.png" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="marca/logos/17_favicon_sobre-claro-32.png" media="(prefers-color-scheme: light)">
 <link rel="stylesheet" href="marca/ranvi-lab.css">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="landing.css">
+<script src="landing.js" defer></script>
 </head>
 <body>
 <a class="saltar rv-btn rv-btn--secondary" href="#contenido">Saltar al contenido</a>
@@ -32,14 +34,18 @@
   <p class="rv-lead rv-muted sub">Sabrás qué atender primero: plazos, reuniones y correos por responder, en tu Mac o tu Windows.</p>
   <span class="raya" aria-hidden="true"></span>
 
-  <div class="hero-cuerpo">
+  <div class="hero-cuerpo" id="hero-cuerpo" aria-busy="false">
+    <div class="sk-hero" aria-hidden="true">
+      <div class="sk-radar sk"></div>
+      <div class="sk-texto"><span class="sk sk-l1"></span><span class="sk sk-l2"></span><span class="sk sk-l3"></span><span class="sk sk-l3"></span></div>
+    </div>
     <div class="grafico"><svg class="radar" viewBox="-40 -5 500 430" role="img" aria-labelledby="rd-t rd-d"><title id="rd-t">Seis funciones de Ranvi</title><desc id="rd-d">Gráfico de ejemplo con seis ejes: Mi día, Plazos, Correos, Esperando, Documentos y Notas. La línea punteada es el punto de partida y el área coral, tu día con Ranvi.</desc><polygon class="rd-grid" points="210.0,60.0 331.2,130.0 331.2,270.0 210.0,340.0 88.8,270.0 88.8,130.0"/><polygon class="rd-grid" points="210.0,107.6 290.0,153.8 290.0,246.2 210.0,292.4 130.0,246.2 130.0,153.8"/><polygon class="rd-grid" points="210.0,153.8 250.0,176.9 250.0,223.1 210.0,246.2 170.0,223.1 170.0,176.9"/><line class="rd-spoke" x1="210" y1="200" x2="210.0" y2="60.0"/><line class="rd-spoke" x1="210" y1="200" x2="331.2" y2="130.0"/><line class="rd-spoke" x1="210" y1="200" x2="331.2" y2="270.0"/><line class="rd-spoke" x1="210" y1="200" x2="210.0" y2="340.0"/><line class="rd-spoke" x1="210" y1="200" x2="88.8" y2="270.0"/><line class="rd-spoke" x1="210" y1="200" x2="88.8" y2="130.0"/><polygon class="rd-base" points="210.0,141.2 260.9,170.6 260.9,229.4 210.0,258.8 159.1,229.4 159.1,170.6"/><polygon class="rd-cur" points="210.0,85.2 285.2,156.6 299.7,251.8 210.0,270.0 105.7,260.2 139.7,159.4"/><circle class="rd-node" cx="210.0" cy="85.2" r="4"/><circle class="rd-node" cx="285.2" cy="156.6" r="4"/><circle class="rd-node" cx="299.7" cy="251.8" r="4"/><circle class="rd-node" cx="210.0" cy="270.0" r="4"/><circle class="rd-node" cx="105.7" cy="260.2" r="4"/><circle class="rd-node" cx="139.7" cy="159.4" r="4"/><circle class="rd-focus" cx="210.0" cy="85.2" r="9"/><text class="rd-label" x="210.0" y="36.0" text-anchor="middle">Mi día</text><text class="rd-label" x="355.5" y="120.0" text-anchor="start">Plazos</text><text class="rd-label" x="355.5" y="288.0" text-anchor="start">Correos</text><text class="rd-label" x="210.0" y="372.0" text-anchor="middle">Esperando</text><text class="rd-label" x="64.5" y="288.0" text-anchor="end">Documentos</text><text class="rd-label" x="64.5" y="120.0" text-anchor="end">Notas</text></svg>
-      <p class="leyenda"><span><i class="pt pt-coral"></i>Tu día con Ranvi</span><span><i class="pt pt-hueco"></i>Punto de partida</span></p>
+      <p class="leyenda"><span><i class="pt pt-coral"></i>Tu día con Ranvi</span><span><i class="pt pt-hueco"></i>Punto de partida</span><button type="button" class="pausa" id="pausa" aria-pressed="false" hidden>Pausar animación</button></p>
     </div>
     <blockquote class="cita">
-      <p class="cita-et">Mi día</p>
-      <p class="cita-t">¿Sabes qué atender primero hoy?</p>
-      <p class="rv-muted">Ranvi ordena lo que importa y te propone el siguiente paso. Tú decides; nada se mueve sin tu permiso.</p>
+      <p class="cita-et" id="f-et" aria-live="off">Mi día</p>
+      <p class="cita-t" id="f-t">¿Sabes qué atender primero hoy?</p>
+      <p class="rv-muted" id="f-d">Ranvi ordena lo que importa y te propone el siguiente paso. Tú decides; nada se mueve sin tu permiso.</p>
     </blockquote>
   </div>
 
@@ -49,10 +55,16 @@
   </div>
 </section>
 
-<section class="panel-oscuro" id="que-hace" aria-labelledby="t-hace">
+<section class="rev panel-oscuro" id="que-hace" aria-labelledby="t-hace">
   <p class="rv-overline coral">Gratis · Mac y Windows</p>
   <h2 id="t-hace">Un asistente completo, sin costo</h2>
   <p class="panel-sub">Descubre qué hace por ti y cómo cuida tus datos.</p>
+  <ul class="cifras" aria-label="Ranvi en cifras">
+    <li><span class="cifra rv-figure" data-n="6">6</span><span class="cifra-t">funciones</span></li>
+    <li><span class="cifra rv-figure" data-n="2">2</span><span class="cifra-t">sistemas: Mac y Windows</span></li>
+    <li><span class="cifra rv-figure" data-n="10">10</span><span class="cifra-t">reglas de carpetas listas</span></li>
+    <li><span class="cifra rv-figure" data-n="4">4</span><span class="cifra-t">preguntas para empezar</span></li>
+  </ul>
   <div class="panel-cols">
     <div class="sub-tarjeta">
       <p class="rv-overline coral">Tus funciones</p>
@@ -78,7 +90,7 @@
   </div>
 </section>
 
-<section class="seccion" id="como-empezar" aria-labelledby="t-como">
+<section class="rev seccion" id="como-empezar" aria-labelledby="t-como">
   <p class="rv-overline centro">Cómo empezar</p>
   <h2 id="t-como" class="centro">Tres pasos y <span class="resalte">listo</span></h2>
   <ol class="pasos">
@@ -88,19 +100,21 @@
   </ol>
 </section>
 
-<section class="seccion descarga" id="descarga" aria-labelledby="t-desc">
+<section class="rev seccion descarga" id="descarga" aria-labelledby="t-desc">
   <p class="rv-overline centro">Descarga</p>
   <h2 id="t-desc" class="centro">Gratis, para Mac y para <span class="resalte">Windows</span></h2>
   <div class="dos">
     <article class="rv-card">
       <h3>Mac</h3>
       <p class="rv-muted">macOS 13 o superior.</p>
+      <p class="meta rv-small" id="meta-mac" aria-live="polite"><span class="meta-t">Versión 1.0.0</span></p>
       <a class="rv-btn rv-btn--primary" id="d-mac" href="https://github.com/usuario-star/Ranvi_Asistente_IA/releases/latest">Descargar para Mac <span aria-hidden="true">→</span></a>
       <p class="rv-small rv-muted">La primera vez, clic derecho sobre la app y «Abrir»: está firmada de forma local, no notarizada.</p>
     </article>
     <article class="rv-card">
       <h3>Windows <span class="rv-chip rv-chip--outline">Beta</span></h3>
       <p class="rv-muted">Windows 10 u 11. Correo y calendario con Outlook de escritorio (clásico).</p>
+      <p class="meta rv-small" id="meta-win" aria-live="polite"><span class="meta-t">Versión 1.0.0</span></p>
       <a class="rv-btn rv-btn--secondary" id="d-win" href="https://github.com/usuario-star/Ranvi_Asistente_IA/releases/latest">Descargar para Windows</a>
       <p class="rv-small rv-muted">Aún sin validar en un Windows real. Si algo falla, tu reporte ayuda mucho.</p>
     </article>
@@ -108,7 +122,7 @@
   <p class="rv-small rv-muted centro">Versión 1.0.0 · Licencia MIT · <a href="https://github.com/usuario-star/Ranvi_Asistente_IA">Código fuente</a></p>
 </section>
 
-<section class="seccion" id="preguntas" aria-labelledby="t-faq">
+<section class="rev seccion" id="preguntas" aria-labelledby="t-faq">
   <p class="rv-overline centro">Preguntas frecuentes</p>
   <h2 id="t-faq" class="centro">Antes de <span class="resalte">instalar</span></h2>
   <div class="faq">
