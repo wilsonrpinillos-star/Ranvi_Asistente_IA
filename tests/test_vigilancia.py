@@ -146,8 +146,11 @@ class TestAcciones(BaseV):
         cfg = self.cfgv()
         vg.resumen(cfg, t0)
         vg.descartar(cfg, t0 + 5 * H)
-        os.remove(ps[0])
-        self.mk(os.path.basename(ps[0]), b"otro" * 500, base=self.dl)   # mismo nombre, otro archivo (otro inodo)
+        # Mismo nombre, otro archivo (otro inodo). Se crea el nuevo ANTES de quitar el viejo y se renombra encima: si se borrara y
+        # se recreara, Linux y Windows pueden reutilizar el mismo inodo y la prueba dependería del sistema de archivos.
+        nuevo = self.mk("reemplazo_temporal.bin", b"otro" * 500, base=self.dl)
+        self.assertNotEqual(os.stat(nuevo).st_ino, os.stat(ps[0]).st_ino)
+        os.replace(nuevo, ps[0])
         self.assertEqual(vg.resumen(cfg, t0 + 6 * H)["total"], 1)
 
     def test_mostrar_siempre_es_el_valor_por_defecto_y_se_puede_apagar(self):
