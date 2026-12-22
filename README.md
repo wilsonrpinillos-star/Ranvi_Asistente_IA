@@ -100,6 +100,11 @@ calendario, claves) y empuja los datos al motor por HTTP local.
 - Los programas y scripts (`.app`, `.exe`, `.command`, `.bat`…) nunca se abren desde Ranvi: solo se muestran en el explorador de archivos.
 - Los archivos de datos se guardan de forma atómica, con copia `.bak` y copia diaria; un archivo dañado se aparta, no se pierde.
 
+## Landing (GitHub Pages)
+
+La carpeta `landing/` es una página estática. Para publicarla: haz público el repositorio, activa **Settings → Pages → Source: GitHub Actions** y
+lanza el flujo **landing** (Actions → landing → Run workflow). Quedará en `https://<usuario>.github.io/Ranvi_Asistente_IA/`.
+
 ## Licencia
 
 [MIT](LICENSE).
