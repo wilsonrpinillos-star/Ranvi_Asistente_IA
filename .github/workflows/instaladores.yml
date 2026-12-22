@@ -9,6 +9,10 @@ on:
       etiqueta:
         description: "Etiqueta del release al que se adjuntan (debe existir), p. ej. v1.0.1"
         required: true
+      codigo:
+        description: "Rama o etiqueta de la que se toma el código (vacío = la etiqueta del release)"
+        required: false
+        default: ""
       plataformas:
         description: "Qué instalador construir"
         type: choice
@@ -25,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.ETIQUETA }}
+          ref: ${{ inputs.codigo || env.ETIQUETA }}
       - name: Instalador de Mac (.dmg)
         run: ./mac/construir_dmg.sh
       - name: Adjuntar al release
@@ -38,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.ETIQUETA }}
+          ref: ${{ inputs.codigo || env.ETIQUETA }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
