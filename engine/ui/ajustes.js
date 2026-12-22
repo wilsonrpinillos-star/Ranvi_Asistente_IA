@@ -24,7 +24,7 @@ function ajTexto(a,v){
 async function cargarAjustes(){
   const [d]=await Promise.all([api("/api/config",{}),cargarEstado()]);
   if(d.error){aviso(d.error);return}
-  AJ.d=d; if(!d.secciones.some(s=>s.id===AJ.sec))AJ.sec=d.secciones[0].id; pintarAjustes();
+  AJ.d=d; if(AJ.sec!=="personalizar"&&!d.secciones.some(s=>s.id===AJ.sec))AJ.sec=d.secciones[0].id; pintarAjustes();
 }
 function ajPoner(k,v){const a=ajDe(k);if(!a)return;
   if(ajIgual(v,a.valor))delete AJ.cambios[k];else AJ.cambios[k]=v;
@@ -50,10 +50,12 @@ function pintarAjustes(){
   const todos=ajTodos(), pend=Object.keys(AJ.cambios), sec=AJ.d.secciones.find(s=>s.id===AJ.sec);
   const marcaSec=id=>Object.keys(AJ.errores).some(k=>(todos.find(a=>a.clave===k)||{}).sec===id)?"<span class='pt mal' aria-label='con errores'></span>"
     :pend.some(k=>(todos.find(a=>a.clave===k)||{}).sec===id)?"<span class='pt' aria-label='con cambios sin guardar'></span>":"";
-  $("#ajNav").innerHTML=AJ.d.secciones.map(s=>"<button type='button' data-sec='"+s.id+"' aria-current='"+(s.id===AJ.sec)+"'><span>"+esc(s.titulo)+"</span>"+marcaSec(s.id)+"</button>").join("");
+  $("#ajNav").innerHTML=AJ.d.secciones.map(s=>"<button type='button' data-sec='"+s.id+"' aria-current='"+(s.id===AJ.sec)+"'><span>"+esc(s.titulo)+"</span>"+marcaSec(s.id)+"</button>").join("")
+    +"<button type='button' data-sec='personalizar' aria-current='"+(AJ.sec==="personalizar")+"'><span>Personalizar a Ranvi</span></button>";
   $("#ajAlerta").hidden=!AJ.d.error_reglas; $("#ajAlerta").textContent=AJ.d.error_reglas||"";
   $("#ajPend").hidden=!pend.length; $("#ajPendT").textContent=pend.length+" cambio"+(pend.length>1?"s":"")+" sin guardar";
   $("#btnAjustes").classList.toggle("pend",pend.length>0);
+  if(AJ.sec==="personalizar"){pintarPersonalizar();pintarInfo();return}
   $("#ajTitulo").textContent=sec.titulo; $("#ajDesc").textContent=sec.descripcion;
   $("#ajCampos").innerHTML=sec.ajustes.map(a=>{
     const v=ajValor(a), cambiado=a.clave in AJ.cambios, err=AJ.errores[a.clave], id="aj_"+a.clave.replace(/\W/g,"_");
@@ -64,6 +66,36 @@ function pintarAjustes(){
   pintarExtraAjustes(sec.id);
   pintarInfo();
 }
+/* ---------- Ajustes → Personalizar a Ranvi ----------
+   Elige qué cara usa Ranvi en la ventana y en el notch. Se aplica al momento y se guarda en el motor (ui.json); no pasa por
+   «Guardar cambios» porque no es una regla. */
+const PZ_CARAS=[
+  {id:"clasico",nombre:"Ranvi",texto:"El de siempre: la cara de la marca Ranvi Lab, con barba y pelo gris punteado."},
+  {id:"lab",nombre:"Ranvi Lab",texto:"Una versión más joven: cabello negro, gafas redondas y una sonrisa tranquila. Sin barba."}];
+const PZ_GESTOS=[["normal","Tranquilo"],["feliz","Contento"],["sorpresa","Sorpresa"],["amor","Cariño"],["guino","Guiño"],["durmiendo","Descanso"],
+  ["pensando","Pensando"],["mareado","Mareado"],["orgulloso","Orgulloso"],["molesto","Molesto"]];
+function pintarPersonalizar(){
+  $("#ajTitulo").textContent="Personalizar a Ranvi";
+  $("#ajDesc").textContent="Elige la cara de Ranvi. Cambia en esta ventana y en el notch, y conserva todos sus gestos y reacciones.";
+  $("#ajCampos").innerHTML="<div class='pz'>"+PZ_CARAS.map(c=>{
+    const uso=VISUAL.actual===c.id;
+    return"<article class='pz-carta"+(uso?" en-uso":"")+"' aria-label='"+esc(c.nombre)+"'>"
+      +"<div class='pz-cara' aria-hidden='true'>"+ranviDe(c.id,uso?R.base:"feliz")+"</div>"
+      +"<h3>"+esc(c.nombre)+(uso?" <span class='pz-uso'>En uso</span>":"")+"</h3><p class='gris'>"+esc(c.texto)+"</p>"
+      +"<div class='pz-gestos' aria-label='Gestos de "+esc(c.nombre)+"'>"+PZ_GESTOS.map(g=>"<figure><span class='pz-mini' aria-hidden='true'>"+ranviDe(c.id,g[0])+"</span><figcaption>"+g[1]+"</figcaption></figure>").join("")+"</div>"
+      +"<button type='button' class='btn"+(uso?"":" primario")+"' data-pz='"+c.id+"'"+(uso?" disabled aria-disabled='true'":"")+">"+(uso?"Es el que usas ahora":"Usar a "+esc(c.nombre))+"</button></article>"}).join("")+"</div>";
+  $("#ajExtra").innerHTML="<div class='aj-nota'><b>Solo cambia la cara.</b> Las funciones, los avisos y los datos de Ranvi siguen igual, y puedes volver a cambiar cuando quieras. El icono de la aplicación no cambia.</div>";
+}
+async function elegirCara(id){
+  if(VISUAL.actual===id)return;
+  ranviVisual(id);
+  try{window.webkit.messageHandlers.ranvi.postMessage({accion:"personaje",valor:id})}catch(e){}
+  const r=await api("/api/ui/guardar",{personaje:id}); if(r&&r.error){aviso(r.error);return}
+  const nom=(PZ_CARAS.find(c=>c.id===id)||{}).nombre||"Ranvi";
+  aviso("Listo: ahora es "+nom); reaccion("feliz",1800,null,id==="lab"?"¡Hola de nuevo! Soy Ranvi Lab.":"¡Hola otra vez! Soy Ranvi.");
+  pintarAjustes();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pz]");if(b&&!b.disabled)elegirCara(b.dataset.pz)});
 function pintarExtraAjustes(id){
   const x=$("#ajExtra");
   if(id==="organizar"){pintarExtraOrganizar(x);return}

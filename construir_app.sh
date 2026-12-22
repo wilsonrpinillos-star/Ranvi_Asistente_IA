@@ -32,7 +32,7 @@ if [ -x "$AQUI/probar.sh" ] && [ -z "${RANVI_SIN_PRUEBAS:-}" ]; then
 fi
 
 echo "1/5 Icono"
-swiftc -O "$AQUI/host/pruebas/icono/main.swift" "$AQUI/host/Personaje.swift" "$AQUI/host/RanviTrazos.swift" -o "$TMP/icono" -framework SwiftUI -framework AppKit
+swiftc -O "$AQUI/host/pruebas/icono/main.swift" "$AQUI/host/Personaje.swift" "$AQUI/host/RanviTrazos.swift" "$AQUI/host/PersonajeLab.swift" "$AQUI/host/RanviLabTrazos.swift" -o "$TMP/icono" -framework SwiftUI -framework AppKit
 "$TMP/icono" "$TMP/icono_1024.png" >/dev/null
 IS="$TMP/AppIcon.iconset"; mkdir "$IS"
 for t in 16 32 128 256 512; do
@@ -42,7 +42,7 @@ done
 iconutil -c icns "$IS" -o "$TMP/AppIcon.icns"
 
 echo "2/5 Compilando la ventana nativa, la isla del notch y la vigilancia (Swift)"
-swiftc -O "$AQUI"/host/{Modelo,Geometria,Personaje,RanviTrazos,IslaVista,Isla,Vigilante,Fuentes,Llavero}.swift "$AQUI/host/main.swift" -o "$TMP/$EJEC" \
+swiftc -O "$AQUI"/host/{Modelo,Geometria,Personaje,RanviTrazos,PersonajeLab,RanviLabTrazos,IslaVista,Isla,Vigilante,Fuentes,Llavero}.swift "$AQUI/host/main.swift" -o "$TMP/$EJEC" \
   -framework Cocoa -framework WebKit -framework SwiftUI -framework ServiceManagement -framework EventKit -framework Security
 swiftc -O "$AQUI/host/extraer_texto/main.swift" -o "$TMP/extraer_texto" -framework PDFKit
 

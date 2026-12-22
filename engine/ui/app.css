@@ -446,3 +446,18 @@ body.cambia-tema,body.cambia-tema *{transition:background-color .3s,color .3s,bo
 .bv-campo p{margin:6px 0 0}
 .bv-par{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .bv-op{display:flex;gap:8px;align-items:baseline;margin-top:8px;cursor:pointer}
+
+/* ---------- Ajustes → Personalizar a Ranvi ---------- */
+.pz{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:6px}
+.pz-carta{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sombra)}
+.pz-carta.en-uso{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento)}
+.pz-carta h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.pz-carta p{margin:0;font-size:13px}
+.pz-uso{font-size:11px;font-weight:600;background:var(--acento);color:var(--acento-t);border-radius:999px;padding:2px 9px}
+.pz-cara{width:132px;height:132px;border-radius:22px;background:#000;border:1px solid var(--linea);display:grid;place-items:center;padding:10px;align-self:center}
+.pz-cara svg,.pz-mini svg{display:block;width:100%;height:100%;overflow:visible}
+.pz-gestos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px;margin:4px 0 6px}
+.pz-gestos figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pz-mini{width:100%;max-width:52px;aspect-ratio:1;background:#000;border-radius:12px;padding:4px;display:block}
+.pz-gestos figcaption{font-size:10.5px;color:var(--suave);text-align:center}
+.pz-carta .btn{margin-top:auto}

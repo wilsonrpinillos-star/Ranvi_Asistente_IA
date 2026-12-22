@@ -167,3 +167,11 @@ a{color:var(--rv-link)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .con-rev .rev:not(.vis){opacity:1}
 }
+
+/* Dos caras de Ranvi: el notch y la ventana de personalizar */
+.intro-cara{max-width:40rem;margin:0 auto var(--rv-space-6)}
+.dos-notch{display:grid;gap:var(--rv-space-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));max-width:46rem;margin:0 auto var(--rv-space-7)}
+.dos-notch figure,.ventana{margin:0}
+.dos-notch img,.ventana img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--rv-border-strong)}
+.dos-notch figcaption,.ventana figcaption{margin-top:var(--rv-space-3);text-align:center;font-size:.9rem;}
+.ventana{max-width:46rem;margin:0 auto}

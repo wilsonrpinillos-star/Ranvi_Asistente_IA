@@ -249,6 +249,17 @@ class TestServidor(Base):
         self.assertEqual(json.loads(c)["zoom"], 1.3)               # se recorta al máximo
         self.assertEqual(self.pedir("POST", "/api/ui/guardar", {"zoom": "grande"})[0], 400)
 
+    def test_personaje_visual_se_guarda_y_se_valida(self):
+        _, _, c = self.pedir("POST", "/api/ui", {})
+        self.assertEqual(json.loads(c)["personaje"], "clasico")        # sin elección: el Ranvi de siempre
+        _, _, c = self.pedir("POST", "/api/ui/guardar", {"personaje": "lab"})
+        self.assertEqual(json.loads(c)["personaje"], "lab")
+        _, _, c = self.pedir("POST", "/api/ui", {})
+        self.assertEqual(json.loads(c)["personaje"], "lab")
+        self.assertEqual(self.pedir("POST", "/api/ui/guardar", {"personaje": "otro"})[0], 400)
+        _, _, c = self.pedir("POST", "/api/ui/guardar", {"zoom": 1.1})   # otras preferencias no la pisan
+        self.assertEqual(json.loads(c)["personaje"], "lab")
+
     def test_tema_claro_se_guarda_y_se_valida(self):
         _, _, c = self.pedir("POST", "/api/ui", {})
         self.assertIsNone(json.loads(c)["tema"])                       # sin elección: sigue al Mac

@@ -25,9 +25,13 @@ struct Escena: View {
 
 struct Gestos: View {
     var body: some View {
-        HStack(spacing: 18) {
-            ForEach(GestoRanvi.allCases, id: \.self) { g in
-                RanviVista(gesto: g, tam: 96, tiempoFijo: 1.3)
+        VStack(spacing: 18) {
+            ForEach(PersonajeVisual.allCases, id: \.self) { v in
+                HStack(spacing: 18) {
+                    ForEach(GestoRanvi.allCases, id: \.self) { g in
+                        RanviVista(gesto: g, tam: 96, tiempoFijo: 1.3, visual: v)
+                    }
+                }
             }
         }.padding(20).background(Color.black)
     }

@@ -20,6 +20,7 @@ prepara cada cosa para trabajarla con [Claude](https://claude.ai). Funciona en *
 | Notas | Apuntes que se convierten en recordatorio, tarea, reunión o nota |
 | Documentos | Organizar Descargas/Escritorio, buscar, recientes, soltar archivos y limpieza de duplicados |
 | Equipo (opcional) | Seguimiento de tareas del equipo; hoy se conecta con Agentica. Se activa en la bienvenida o en Ajustes |
+| Personalizar a Ranvi | Dos caras para elegir, **Ranvi** y **Ranvi Lab** (cabello negro y gafas), con los mismos diez gestos; en Ajustes, en el menú del icono o con ⌘K |
 | Modo claro y oscuro | Sigue el del sistema o lo eliges con el botón sol/luna |
 | Isla | En Mac, el notch; en Windows, una pastilla flotante arriba al centro. Ambas con **acciones rápidas** por función |
 

@@ -391,7 +391,10 @@ final class Vigilante {
     func refrescar() {
         llamar("/api/vigilancia") { [weak self] d, err in
             guard let self = self, let d = d, err == nil else { return }
-            if let a = d["ajustes_app"] as? [String: Any] { AjustesApp.actualizar(a) }
+            if let a = d["ajustes_app"] as? [String: Any] {
+                AjustesApp.actualizar(a)
+                if let v = (a["personaje_visual"] as? String).flatMap(PersonajeVisual.init(rawValue:)), v != self.isla.modelo.visual { self.isla.modelo.visual = v }
+            }
             let r = ResumenVigilancia(d)
             self.ultimo = r
             self.activa = r.nivel != "desactivada"

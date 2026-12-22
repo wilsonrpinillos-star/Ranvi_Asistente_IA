@@ -241,6 +241,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
             window.backgroundColor = fondo
             web.underPageBackgroundColor = fondo
             NSApp.appearance = NSAppearance(named: claro ? .aqua : .darkAqua)
+        case "personaje":                        // «Personalizar a Ranvi»: el notch cambia de cara al momento
+            if let v = (d["valor"] as? String).flatMap(PersonajeVisual.init(rawValue:)) { isla.modelo.visual = v }
         case "claude":
             var archivo: String? = nil
             if let a = d["archivo"] as? String, !a.isEmpty {
@@ -517,6 +519,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         menu.addItem(elemento("Abrir Ranvi_Asistente_IA", #selector(abrirVentana)))
         menu.addItem(elemento("Revisar ahora", #selector(revisarAhora)))
         menu.addItem(elemento(atajoNota == nil ? "Nota rápida" : "Nota rápida (⌃⌥N)", #selector(notaRapida)))
+        menu.addItem(elemento("Personalizar a Ranvi…", #selector(personalizarRanvi)))
         menu.addItem(.separator())
         if AjustesApp.enSilencio, let h = AjustesApp.silencioHasta {
             let hora = DateFormatter(); hora.dateFormat = "HH:mm"
@@ -541,6 +544,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     @objc func abrirVentana() { mostrarVentana(revisar: false) }
     @objc func revisarAhora() { mostrarVentana(revisar: true) }
     @objc func notaRapida() { vigilante.manejar(.notaNueva) }
+    @objc func personalizarRanvi() { mostrarFuncion("personalizar") }
     @objc func noMolestar() { AjustesApp.silencioHasta = Date().addingTimeInterval(2 * 3600); Registro.escribir("no molestar 2 h") }
     @objc func quitarNoMolestar() { AjustesApp.silencioHasta = nil; Registro.escribir("no molestar: terminado") }
     @objc func alternarVigilancia() { vigilante.fijarActiva(!vigilante.activa) }

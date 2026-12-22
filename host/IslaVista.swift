@@ -82,7 +82,7 @@ struct IslaVista: View {
 
     /// Ranvi con su gesto, su mirada y sus saltitos. Un clic sobre él provoca una reacción (como en Coucou).
     private func ranvi(_ d: Disposicion) -> some View {
-        RanviVista(gesto: m.gesto, tam: GeometriaPantalla.tamPersonaje(d), mirada: m.mirada, bote: m.bote, tiempoFijo: tiempoFijo)
+        RanviVista(gesto: m.gesto, tam: GeometriaPantalla.tamPersonaje(d), mirada: m.mirada, bote: m.bote, tiempoFijo: tiempoFijo, visual: m.visual)
             .contentShape(Rectangle())
             .onTapGesture { m.tocarPersonaje() }
             .accessibilityLabel("Ranvi")
