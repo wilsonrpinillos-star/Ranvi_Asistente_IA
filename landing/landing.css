@@ -1,0 +1,102 @@
+/* Landing de Ranvi Asistente IA con la identidad Ranvi Lab: solo roles y paleta de marca. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0}
+.saltar{position:absolute;left:var(--rv-space-4);top:-80px;z-index:10}
+.saltar:focus{top:var(--rv-space-3)}
+:focus-visible{outline:2px solid var(--rv-focus-ring);outline-offset:3px}
+a{color:var(--rv-link)}
+.centro{text-align:center}
+.resalte{color:var(--rv-coral-intenso)}                      /* texto grande (≥24 px): 3:1 sobre blanco */
+@media (prefers-color-scheme:dark){.resalte{color:var(--rv-coral)}}
+.coral{color:var(--rv-coral)!important}                       /* solo sobre fondos oscuros */
+
+/* Encabezado: logotipo grande y una píldora discreta */
+.cab{display:flex;align-items:center;justify-content:space-between;padding:var(--rv-space-5) var(--rv-space-6)}
+.marca-link{display:inline-flex}
+.marca-link img{height:46px;width:auto}
+.pildora{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--rv-space-5);border-radius:var(--rv-radius-capsule);background:var(--rv-surface-strong);color:var(--rv-text);font-weight:var(--rv-weight-semibold);text-decoration:none}
+.pildora:hover{background:var(--rv-border)}
+
+/* Portada centrada */
+.hero{max-width:var(--rv-container-max);margin:0 auto;padding:var(--rv-space-7) var(--rv-margin-desktop) var(--rv-space-8);text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.15;margin:var(--rv-space-3) auto var(--rv-space-4);max-width:26ch;color:var(--rv-heading)}
+.sub{max-width:44ch;margin:0 auto}
+.raya{display:block;width:48px;height:3px;border-radius:var(--rv-radius-capsule);background:var(--rv-accent);margin:var(--rv-space-4) auto var(--rv-space-7)}
+.hero-cuerpo{display:grid;gap:var(--rv-space-7);align-items:center;text-align:left;max-width:60rem;margin:0 auto}
+.grafico{justify-self:center;width:100%;max-width:26rem}
+.radar{width:100%;height:auto;display:block}
+.rd-grid{fill:none;stroke:var(--rv-border);stroke-width:1.5}
+.rd-spoke{stroke:var(--rv-border);stroke-width:1;stroke-dasharray:4 4}
+.rd-base{fill:rgb(var(--rv-bruma-rgb)/.35);stroke:var(--rv-acero);stroke-width:2;stroke-dasharray:5 4}
+.rd-cur{fill:rgb(var(--rv-coral-rgb)/.2);stroke:var(--rv-coral-intenso);stroke-width:2.5}
+.rd-node{fill:var(--rv-bg);stroke:var(--rv-coral-intenso);stroke-width:2}
+.rd-focus{fill:rgb(var(--rv-coral-rgb)/.55)}
+.rd-label{fill:var(--rv-text);font:var(--rv-weight-semibold) 13px var(--rv-font-text)}
+@media (prefers-color-scheme:dark){.rd-base{fill:rgb(var(--rv-pizarra-rgb)/.6);stroke:var(--rv-niebla)}.rd-cur{stroke:var(--rv-coral)}.rd-node{stroke:var(--rv-coral)}}
+.leyenda{display:flex;justify-content:center;gap:var(--rv-space-5);flex-wrap:wrap;margin:var(--rv-space-3) 0 0;font-size:var(--rv-fs-small);color:var(--rv-text-muted)}
+.leyenda span{display:inline-flex;align-items:center;gap:var(--rv-space-2)}
+.pt{width:12px;height:12px;border-radius:50%;display:inline-block}
+.pt-coral{background:var(--rv-coral)}
+.pt-hueco{border:2px solid var(--rv-pizarra);background:transparent}
+@media (prefers-color-scheme:dark){.pt-hueco{border-color:var(--rv-niebla)}}
+.cita{margin:0;padding:var(--rv-space-3) 0 var(--rv-space-3) var(--rv-space-5);border-left:4px solid var(--rv-accent)}
+.cita-et{margin:0 0 var(--rv-space-2);font-family:var(--rv-font-title);font-weight:var(--rv-weight-semibold);color:var(--rv-text-muted)}
+.cita-t{margin:0 0 var(--rv-space-3);font-family:var(--rv-font-title);font-weight:var(--rv-weight-semibold);font-size:var(--rv-fs-h3);line-height:var(--rv-lh-h3);color:var(--rv-heading)}
+.cita p:last-child{margin:0}
+.acciones{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--rv-space-6);margin-top:var(--rv-space-7)}
+.enlace{font-weight:var(--rv-weight-semibold);color:var(--rv-heading);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* Panel oscuro redondeado, con subtarjetas y marcas Coral */
+.panel-oscuro{background:var(--rv-abismo);color:var(--rv-blanco);border-radius:32px;margin:0 var(--rv-space-5);padding:var(--rv-space-8) var(--rv-margin-desktop)}
+.panel-oscuro>*{max-width:var(--rv-container-max);margin-inline:auto}
+.panel-oscuro h2{color:var(--rv-blanco);margin:var(--rv-space-2) auto var(--rv-space-3)}
+.panel-sub{color:var(--rv-niebla);margin:0 auto var(--rv-space-6)}
+.panel-cols{display:grid;gap:var(--rv-space-5)}
+.sub-tarjeta{background:var(--rv-pizarra);border-radius:var(--rv-radius-card);padding:var(--rv-space-5)}
+.sub-tarjeta .rv-overline{margin:0 0 var(--rv-space-4)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:var(--rv-space-3)}
+.checks li{position:relative;padding-left:var(--rv-space-5);color:var(--rv-bruma)}
+.checks li b{color:var(--rv-blanco);font-weight:var(--rv-weight-semibold)}
+.checks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--rv-coral);font-weight:var(--rv-weight-semibold)}
+@media (prefers-color-scheme:dark){.panel-oscuro{background:var(--rv-medianoche)}}
+
+/* Secciones claras */
+.seccion{max-width:var(--rv-container-max);margin:0 auto;padding:var(--rv-space-8) var(--rv-margin-desktop)}
+.seccion h2{margin:var(--rv-space-2) 0 var(--rv-space-6);color:var(--rv-heading)}
+.seccion .rv-overline{margin:0}
+.pasos{list-style:none;margin:0 auto;padding:0;display:grid;gap:var(--rv-space-5);max-width:40rem}
+.pasos li{display:grid;grid-template-columns:auto 1fr;gap:var(--rv-space-4);align-items:start}
+.pasos .rv-node{margin-top:var(--rv-space-2)}
+.pasos h3{margin:0 0 var(--rv-space-1)}.pasos p{margin:0}
+.dos{display:grid;gap:var(--rv-space-5);max-width:52rem;margin:0 auto}
+.dos .rv-card h3{display:flex;align-items:center;gap:var(--rv-space-3);margin:0 0 var(--rv-space-2)}
+.dos .rv-card p{margin:0}
+.dos .rv-btn{margin:var(--rv-space-4) 0}
+.descarga>.rv-small{margin-top:var(--rv-space-5);text-align:center}
+.faq{max-width:44rem;margin:0 auto;display:grid;gap:var(--rv-space-3)}
+.faq details{border:var(--rv-border-width) solid var(--rv-border);border-radius:var(--rv-radius-card);padding:0 var(--rv-space-5)}
+.faq summary{cursor:pointer;min-height:var(--rv-control-height);display:flex;align-items:center;font-weight:var(--rv-weight-semibold)}
+.faq details p{margin:0 0 var(--rv-space-4)}
+
+/* Pie oscuro con columnas de títulos Coral */
+.pie{background:var(--rv-abismo);color:var(--rv-bruma);margin-top:var(--rv-space-7);padding:var(--rv-space-7) var(--rv-margin-desktop) var(--rv-space-5)}
+.pie a{color:var(--rv-bruma)}
+.pie-cols{display:grid;gap:var(--rv-space-6);max-width:var(--rv-container-max);margin:0 auto}
+.pie-marca{margin:var(--rv-space-2) 0 0;font-family:var(--rv-font-title);font-weight:var(--rv-weight-semibold);color:var(--rv-blanco);font-size:var(--rv-fs-h4)}
+.pie-t{margin:var(--rv-space-1) 0 0;color:var(--rv-niebla)}
+.pie .rv-overline{margin:0 0 var(--rv-space-3)}
+.pie-lista{list-style:none;margin:0;padding:0;display:grid;gap:var(--rv-space-2)}
+.pie-copy{text-align:center;color:var(--rv-niebla);margin:var(--rv-space-6) 0 0}
+@media (prefers-color-scheme:dark){.pie{background:var(--rv-medianoche)}}
+
+@media (max-width:767px){
+  .cab{padding:var(--rv-space-4) var(--rv-margin-mobile)}.marca-link img{height:38px}
+  .hero{padding-inline:var(--rv-margin-mobile)}
+  .panel-oscuro{margin:0 var(--rv-space-3);border-radius:24px;padding:var(--rv-space-7) var(--rv-margin-mobile)}
+  .seccion,.pie{padding-inline:var(--rv-margin-mobile)}
+  .cita{text-align:left}
+}
+@media (min-width:768px){.dos{grid-template-columns:1fr 1fr}.panel-cols{grid-template-columns:1fr 1fr}.pie-cols{grid-template-columns:2fr 1fr 1fr}}
+@media (min-width:1024px){.hero-cuerpo{grid-template-columns:1fr 1fr}}

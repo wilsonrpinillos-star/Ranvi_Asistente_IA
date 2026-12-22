@@ -1,0 +1,739 @@
+/* ==========================================================================
+   RANVI LAB · Sistema de diseño base v1.0
+   Fuente de verdad: Manual de marca (lienzo de Design) y Brief integral.
+   Uso: enlazar este archivo antes que los estilos propios de cada desarrollo.
+
+   Contenido
+   1. Fuentes
+   2. Paleta primitiva (no se usa directamente en componentes)
+   3. Roles semánticos: tema claro (por defecto) y tema oscuro
+   4. Tipografía: web y móvil
+   5. Espacio, forma, borde, sombra, capas y cuadrícula
+   6. Movimiento
+   7. Datos y gráficos (radar y barras)
+   8. Logotipo: medidas
+   9. Base de documento y accesibilidad
+   10. Componentes base (.rv-*)
+   11. Pendientes de definición
+   ========================================================================== */
+
+
+/* 1. FUENTES -------------------------------------------------------------
+   Sora (títulos y marca) e Inter (texto, interfaz y datos).
+   Confirmar la licencia vigente antes de incrustarlas en aplicaciones
+   móviles o en materiales impresos. En producción se recomienda alojarlas
+   en el propio sitio y no depender de un servicio externo. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600&display=swap");
+
+
+/* 2. PALETA PRIMITIVA --------------------------------------------------- */
+:root {
+  /* Escala de azules pizarra */
+  --rv-medianoche: #06141B;
+  --rv-abismo:     #11212D;
+  --rv-pizarra:    #253745;
+  --rv-acero:      #4A5C6A;
+  --rv-niebla:     #9BA8AB;
+  --rv-bruma:      #CCD0CF;
+  --rv-blanco:     #FFFFFF;
+
+  /* Acento */
+  --rv-coral:          #FF7F5C;
+  --rv-coral-intenso:  #E8663F;
+
+  /* Canales RGB para transparencias: rgb(var(--rv-bruma-rgb) / 0.4) */
+  --rv-medianoche-rgb: 6 20 27;
+  --rv-abismo-rgb:     17 33 45;
+  --rv-pizarra-rgb:    37 55 69;
+  --rv-acero-rgb:      74 92 106;
+  --rv-niebla-rgb:     155 168 171;
+  --rv-bruma-rgb:      204 208 207;
+  --rv-coral-rgb:      255 127 92;
+}
+
+
+/* 3. ROLES SEMÁNTICOS --------------------------------------------------- */
+
+/* Tema claro: valor por defecto */
+:root {
+  color-scheme: light;
+
+  --rv-bg:               var(--rv-blanco);
+  --rv-surface:          rgb(var(--rv-bruma-rgb) / 0.4);
+  --rv-surface-strong:   var(--rv-bruma);
+  --rv-surface-inverse:  var(--rv-abismo);
+
+  --rv-border:           var(--rv-bruma);
+  --rv-border-strong:    var(--rv-pizarra);
+
+  --rv-text:             var(--rv-medianoche);
+  --rv-text-muted:       var(--rv-acero);
+  --rv-text-inverse:     var(--rv-blanco);
+  --rv-heading:          var(--rv-pizarra);
+
+  --rv-link:             var(--rv-pizarra);
+  --rv-link-hover:       var(--rv-medianoche);
+
+  --rv-accent:           var(--rv-coral);
+  --rv-accent-hover:     var(--rv-coral-intenso);
+  --rv-on-accent:        var(--rv-medianoche);
+
+  --rv-focus-ring:       var(--rv-medianoche);
+
+  --rv-nav-bg:           var(--rv-bruma);
+  --rv-nav-fg:           var(--rv-pizarra);
+  --rv-nav-active-bg:    var(--rv-coral);
+  --rv-nav-active-fg:    var(--rv-medianoche);
+
+  --rv-hover-surface:    rgb(var(--rv-bruma-rgb) / 0.4);
+  --rv-disabled-bg:      var(--rv-bruma);
+  --rv-disabled-fg:      var(--rv-acero);
+  --rv-node-done:        var(--rv-pizarra);
+
+  --rv-shadow-card:      0 1px 2px rgb(var(--rv-medianoche-rgb) / 0.12);
+  --rv-shadow-raised:    0 12px 32px rgb(var(--rv-medianoche-rgb) / 0.18);
+}
+
+/* Tema oscuro: sigue el sistema, salvo que se fije data-theme="light" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --rv-bg:               var(--rv-abismo);
+    --rv-surface:          var(--rv-pizarra);
+    --rv-surface-strong:   var(--rv-pizarra);
+    --rv-surface-inverse:  var(--rv-blanco);
+
+    --rv-border:           var(--rv-acero);
+    --rv-border-strong:    var(--rv-niebla);
+
+    --rv-text:             var(--rv-blanco);
+    --rv-text-muted:       var(--rv-niebla);
+    --rv-text-inverse:     var(--rv-medianoche);
+    --rv-heading:          var(--rv-blanco);
+
+    --rv-link:             var(--rv-blanco);
+    --rv-link-hover:       var(--rv-bruma);
+
+    --rv-accent:           var(--rv-coral);
+    --rv-accent-hover:     var(--rv-coral-intenso);
+    --rv-on-accent:        var(--rv-medianoche);
+
+    --rv-focus-ring:       var(--rv-coral);
+
+    --rv-nav-bg:           var(--rv-pizarra);
+    --rv-nav-fg:           var(--rv-bruma);
+    --rv-nav-active-bg:    var(--rv-coral);
+    --rv-nav-active-fg:    var(--rv-medianoche);
+
+    --rv-hover-surface:    var(--rv-pizarra);
+    --rv-disabled-bg:      var(--rv-pizarra);
+    --rv-disabled-fg:      var(--rv-niebla);
+    --rv-node-done:        var(--rv-bruma);
+
+    --rv-shadow-card:      none;
+    --rv-shadow-raised:    0 12px 32px rgb(0 0 0 / 0.35);
+  }
+}
+
+/* Tema oscuro forzado: data-theme="dark" en <html> o en un contenedor */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --rv-bg:               var(--rv-abismo);
+  --rv-surface:          var(--rv-pizarra);
+  --rv-surface-strong:   var(--rv-pizarra);
+  --rv-surface-inverse:  var(--rv-blanco);
+
+  --rv-border:           var(--rv-acero);
+  --rv-border-strong:    var(--rv-niebla);
+
+  --rv-text:             var(--rv-blanco);
+  --rv-text-muted:       var(--rv-niebla);
+  --rv-text-inverse:     var(--rv-medianoche);
+  --rv-heading:          var(--rv-blanco);
+
+  --rv-link:             var(--rv-blanco);
+  --rv-link-hover:       var(--rv-bruma);
+
+  --rv-accent:           var(--rv-coral);
+  --rv-accent-hover:     var(--rv-coral-intenso);
+  --rv-on-accent:        var(--rv-medianoche);
+
+  --rv-focus-ring:       var(--rv-coral);
+
+  --rv-nav-bg:           var(--rv-pizarra);
+  --rv-nav-fg:           var(--rv-bruma);
+  --rv-nav-active-bg:    var(--rv-coral);
+  --rv-nav-active-fg:    var(--rv-medianoche);
+
+  --rv-hover-surface:    var(--rv-pizarra);
+  --rv-disabled-bg:      var(--rv-pizarra);
+  --rv-disabled-fg:      var(--rv-niebla);
+  --rv-node-done:        var(--rv-bruma);
+
+  --rv-shadow-card:      none;
+  --rv-shadow-raised:    0 12px 32px rgb(0 0 0 / 0.35);
+}
+
+/* Tema claro forzado dentro de un contenedor oscuro */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --rv-bg:               var(--rv-blanco);
+  --rv-surface:          rgb(var(--rv-bruma-rgb) / 0.4);
+  --rv-surface-strong:   var(--rv-bruma);
+  --rv-surface-inverse:  var(--rv-abismo);
+
+  --rv-border:           var(--rv-bruma);
+  --rv-border-strong:    var(--rv-pizarra);
+
+  --rv-text:             var(--rv-medianoche);
+  --rv-text-muted:       var(--rv-acero);
+  --rv-text-inverse:     var(--rv-blanco);
+  --rv-heading:          var(--rv-pizarra);
+
+  --rv-link:             var(--rv-pizarra);
+  --rv-link-hover:       var(--rv-medianoche);
+
+  --rv-accent:           var(--rv-coral);
+  --rv-accent-hover:     var(--rv-coral-intenso);
+  --rv-on-accent:        var(--rv-medianoche);
+
+  --rv-focus-ring:       var(--rv-medianoche);
+
+  --rv-nav-bg:           var(--rv-bruma);
+  --rv-nav-fg:           var(--rv-pizarra);
+  --rv-nav-active-bg:    var(--rv-coral);
+  --rv-nav-active-fg:    var(--rv-medianoche);
+
+  --rv-hover-surface:    rgb(var(--rv-bruma-rgb) / 0.4);
+  --rv-disabled-bg:      var(--rv-bruma);
+  --rv-disabled-fg:      var(--rv-acero);
+  --rv-node-done:        var(--rv-pizarra);
+
+  --rv-shadow-card:      0 1px 2px rgb(var(--rv-medianoche-rgb) / 0.12);
+  --rv-shadow-raised:    0 12px 32px rgb(var(--rv-medianoche-rgb) / 0.18);
+}
+
+
+/* 4. TIPOGRAFÍA --------------------------------------------------------- */
+:root {
+  --rv-font-title: "Sora", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --rv-font-text:  "Inter", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --rv-weight-regular:  400;
+  --rv-weight-medium:   500;
+  --rv-weight-semibold: 600;
+
+  /* Escala web: tamaño / interlineado */
+  --rv-fs-h1: 2.5rem;    --rv-lh-h1: 3rem;        /* 40 / 48 · Sora 600 */
+  --rv-fs-h2: 2rem;      --rv-lh-h2: 2.5rem;      /* 32 / 40 · Sora 600 */
+  --rv-fs-h3: 1.5rem;    --rv-lh-h3: 2rem;        /* 24 / 32 · Sora 600 */
+  --rv-fs-h4: 1.25rem;   --rv-lh-h4: 1.75rem;     /* 20 / 28 · Sora 600 */
+  --rv-fs-lead: 1.125rem; --rv-lh-lead: 1.75rem;  /* 18 / 28 · Inter 400 */
+  --rv-fs-body: 1rem;    --rv-lh-body: 1.5rem;    /* 16 / 24 · Inter 400 */
+  --rv-fs-small: 0.875rem; --rv-lh-small: 1.25rem; /* 14 / 20 · Inter 400 */
+  --rv-fs-caption: 0.75rem; --rv-lh-caption: 1rem; /* 12 / 16 · Inter 400 */
+  --rv-fs-overline: 0.75rem; --rv-lh-overline: 1rem; /* 12 / 16 · Inter 600 */
+  --rv-fs-button: 1rem;  --rv-lh-button: 1.5rem;  /* 16 / 24 · Inter 600 */
+  --rv-fs-figure: 2rem;  --rv-lh-figure: 2.25rem; /* 32 / 36 · Sora 600 (cifras de resultado) */
+
+  --rv-ls-overline: 0.08em;
+  --rv-measure: 70ch;     /* longitud de línea recomendada: 60 a 75 caracteres */
+}
+
+/* Escala móvil: se aplica por debajo de 768 px */
+@media (max-width: 767.98px) {
+  :root {
+    --rv-fs-h1: 1.75rem;  --rv-lh-h1: 2.125rem;  /* 28 / 34 */
+    --rv-fs-h2: 1.5rem;   --rv-lh-h2: 1.875rem;  /* 24 / 30 */
+    --rv-fs-h3: 1.25rem;  --rv-lh-h3: 1.625rem;  /* 20 / 26 */
+    --rv-fs-h4: 1.125rem; --rv-lh-h4: 1.5rem;    /* 18 / 24 (sin definición específica en el manual) */
+  }
+}
+
+
+/* 5. ESPACIO, FORMA, BORDE, SOMBRA, CAPAS Y CUADRÍCULA ------------------- */
+:root {
+  /* Escala de espacio (base de 4 px) */
+  --rv-space-1: 4px;
+  --rv-space-2: 8px;
+  --rv-space-3: 12px;
+  --rv-space-4: 16px;
+  --rv-space-5: 24px;
+  --rv-space-6: 32px;
+  --rv-space-7: 48px;
+  --rv-space-8: 64px;
+
+  /* Radios */
+  --rv-radius-capsule: 999px;   /* botones, etiquetas, filtros, barra de navegación */
+  --rv-radius-card:    16px;    /* tarjetas e imágenes */
+  --rv-radius-field:   12px;    /* campos de formulario */
+  --rv-radius-app-icon: 22%;    /* ícono de aplicación (iOS lo aplica por sistema) */
+
+  /* Bordes */
+  --rv-border-width:        1px;
+  --rv-border-width-strong: 1.5px;
+
+  /* Tamaños de control */
+  --rv-control-height:     48px;  /* botones y campos en web */
+  --rv-control-height-lg:  52px;  /* botón principal móvil */
+  --rv-chip-height:        32px;
+  --rv-touch-min:          44px;  /* 44 pt iOS; usar 48 en Android */
+  --rv-touch-min-android:  48px;
+
+  /* Capas */
+  --rv-z-base: 0;
+  --rv-z-sticky: 100;
+  --rv-z-overlay: 1000;
+  --rv-z-modal: 1100;
+  --rv-z-toast: 1200;
+
+  /* Cuadrícula y contenedor */
+  --rv-container-max: 1200px;
+  --rv-margin-mobile: 16px;
+  --rv-margin-tablet: 24px;
+  --rv-margin-desktop: 32px;
+  --rv-gutter: 24px;
+  --rv-columns-mobile: 4;
+  --rv-columns-tablet: 8;
+  --rv-columns-desktop: 12;
+
+  /* Puntos de quiebre (documentales: las media queries no admiten variables) */
+  --rv-bp-tablet: 768px;
+  --rv-bp-desktop: 1024px;
+  --rv-bp-wide: 1280px;
+}
+
+
+/* 6. MOVIMIENTO ---------------------------------------------------------- */
+:root {
+  --rv-dur-fast: 150ms;         /* transiciones de interfaz: 150 a 250 ms */
+  --rv-dur-base: 250ms;
+  --rv-dur-hop:  320ms;         /* el salto de marca: 240 a 400 ms */
+  --rv-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* El salto: un punto de acento que pasa de un nodo al siguiente.
+   Uso: <span class="rv-hop"></span>; distancia con --rv-hop-x. */
+@keyframes rv-hop {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(calc(var(--rv-hop-x, 48px) / 2), -14px); }
+  100% { transform: translate(var(--rv-hop-x, 48px), 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rv-dur-fast: 0.01ms;
+    --rv-dur-base: 0.01ms;
+    --rv-dur-hop:  0.01ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* 7. DATOS Y GRÁFICOS ---------------------------------------------------- */
+:root {
+  /* Radar y gráficos: tema claro */
+  --rv-chart-bg:            var(--rv-blanco);
+  --rv-chart-grid:          var(--rv-bruma);
+  --rv-chart-axis:          var(--rv-acero);
+  --rv-chart-label:         var(--rv-medianoche);
+  --rv-chart-baseline:      var(--rv-acero);      /* primera medición, punteada */
+  --rv-chart-current:       var(--rv-pizarra);    /* re-medición */
+  --rv-chart-current-fill:  rgb(var(--rv-pizarra-rgb) / 0.2);
+  --rv-chart-focus:         var(--rv-coral);      /* foco, con contorno Medianoche */
+  --rv-chart-focus-stroke:  var(--rv-medianoche);
+  --rv-chart-series-1: var(--rv-pizarra);
+  --rv-chart-series-2: var(--rv-acero);
+  --rv-chart-series-3: var(--rv-niebla);
+  --rv-chart-series-4: var(--rv-bruma);
+  --rv-chart-stroke: 2.5px;
+  --rv-chart-node-size: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rv-chart-bg:            var(--rv-abismo);
+    --rv-chart-grid:          var(--rv-acero);
+    --rv-chart-axis:          var(--rv-acero);
+    --rv-chart-label:         var(--rv-bruma);
+    --rv-chart-baseline:      var(--rv-niebla);
+    --rv-chart-current:       var(--rv-coral);
+    --rv-chart-current-fill:  rgb(var(--rv-coral-rgb) / 0.2);
+    --rv-chart-focus:         var(--rv-coral);
+    --rv-chart-focus-stroke:  var(--rv-abismo);
+  }
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  --rv-chart-bg:            var(--rv-abismo);
+  --rv-chart-grid:          var(--rv-acero);
+  --rv-chart-axis:          var(--rv-acero);
+  --rv-chart-label:         var(--rv-bruma);
+  --rv-chart-baseline:      var(--rv-niebla);
+  --rv-chart-current:       var(--rv-coral);
+  --rv-chart-current-fill:  rgb(var(--rv-coral-rgb) / 0.2);
+  --rv-chart-focus:         var(--rv-coral);
+  --rv-chart-focus-stroke:  var(--rv-abismo);
+}
+
+/* Reglas: cada serie se identifica también por estilo de línea y por etiqueta,
+   no solo por color. La línea base va punteada. */
+.rv-chart-baseline { stroke: var(--rv-chart-baseline); stroke-width: 2px; stroke-dasharray: 5 4; fill: none; }
+.rv-chart-current  { stroke: var(--rv-chart-current); stroke-width: var(--rv-chart-stroke); fill: var(--rv-chart-current-fill); }
+.rv-chart-grid     { stroke: var(--rv-chart-grid); stroke-width: 1px; fill: none; }
+.rv-chart-label    { fill: var(--rv-chart-label); font: var(--rv-weight-regular) 0.75rem/1 var(--rv-font-text); }
+.rv-chart-node     { r: 4px; fill: var(--rv-chart-bg); stroke: var(--rv-chart-current); stroke-width: 2px; }
+.rv-chart-focus    { r: 7px; fill: var(--rv-chart-focus); stroke: var(--rv-chart-focus-stroke); stroke-width: 2px; }
+
+
+/* 8. LOGOTIPO: MEDIDAS ---------------------------------------------------
+   Todo se mide en x, el grosor del trazo del signo.
+   Círculo: diámetro de 10,4 x · abertura de 40°, centrada a 45°
+   Trazo de salida: 9 x desde el centro · punto central: 1,6 x de diámetro
+   Zona de respeto: 5 x por cada lado
+   Logotipo horizontal: separación signo-texto de 4 x; apilado: 5 x. */
+:root {
+  --rv-logo-circle-d: 10.4;
+  --rv-logo-opening-deg: 40;
+  --rv-logo-opening-center-deg: 45;
+  --rv-logo-exit-length: 9;
+  --rv-logo-dot-d: 1.6;
+  --rv-logo-clear-space: 5;
+  --rv-logo-gap-horizontal: 4;
+  --rv-logo-gap-stacked: 5;
+  --rv-logo-small-stroke-ratio: 0.14;   /* versión pequeña: trazo del 14 % del diámetro y sin punto */
+
+  /* Tamaños mínimos */
+  --rv-logo-min-sign-screen: 16px;      /* impreso: 6 mm */
+  --rv-logo-min-horizontal-screen: 96px;/* impreso: 25 mm */
+  --rv-logo-min-stacked-screen: 64px;   /* impreso: 18 mm */
+  --rv-logo-small-below: 24px;          /* por debajo de este tamaño usar la versión pequeña */
+}
+
+/* Nombre de marca: Ranvi en Sora 600 y Lab en Sora 400 */
+.rv-wordmark {
+  font-family: var(--rv-font-title);
+  font-weight: var(--rv-weight-semibold);
+  line-height: 1;
+  color: var(--rv-heading);
+}
+.rv-wordmark__lab {
+  font-weight: var(--rv-weight-regular);
+  color: var(--rv-text-muted);
+}
+
+
+/* 9. BASE DE DOCUMENTO Y ACCESIBILIDAD ---------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--rv-bg);
+  color: var(--rv-text);
+  font-family: var(--rv-font-text);
+  font-size: var(--rv-fs-body);
+  line-height: var(--rv-lh-body);
+  font-weight: var(--rv-weight-regular);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--rv-font-title);
+  font-weight: var(--rv-weight-semibold);
+  color: var(--rv-heading);
+}
+h1 { font-size: var(--rv-fs-h1); line-height: var(--rv-lh-h1); }
+h2 { font-size: var(--rv-fs-h2); line-height: var(--rv-lh-h2); }
+h3 { font-size: var(--rv-fs-h3); line-height: var(--rv-lh-h3); }
+h4 { font-size: var(--rv-fs-h4); line-height: var(--rv-lh-h4); }
+
+p { margin: 0; max-width: var(--rv-measure); }
+
+a { color: var(--rv-link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:hover { color: var(--rv-link-hover); }
+
+/* Foco visible en todo elemento interactivo */
+:focus-visible {
+  outline: 2px solid var(--rv-focus-ring);
+  outline-offset: 2px;
+}
+
+img, svg { max-width: 100%; }
+
+.rv-visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* 10. COMPONENTES BASE -------------------------------------------------- */
+
+/* Contenedor */
+.rv-container {
+  width: 100%;
+  max-width: var(--rv-container-max);
+  margin-inline: auto;
+  padding-inline: var(--rv-margin-mobile);
+}
+@media (min-width: 768px)  { .rv-container { padding-inline: var(--rv-margin-tablet); } }
+@media (min-width: 1024px) { .rv-container { padding-inline: var(--rv-margin-desktop); } }
+
+.rv-grid {
+  display: grid;
+  gap: var(--rv-gutter);
+  grid-template-columns: repeat(var(--rv-columns-mobile), minmax(0, 1fr));
+}
+@media (min-width: 768px)  { .rv-grid { grid-template-columns: repeat(var(--rv-columns-tablet), minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .rv-grid { grid-template-columns: repeat(var(--rv-columns-desktop), minmax(0, 1fr)); } }
+
+/* Estilos de texto */
+.rv-lead     { font-size: var(--rv-fs-lead);    line-height: var(--rv-lh-lead); }
+.rv-small    { font-size: var(--rv-fs-small);   line-height: var(--rv-lh-small); }
+.rv-caption  { font-size: var(--rv-fs-caption); line-height: var(--rv-lh-caption); color: var(--rv-text-muted); }
+.rv-muted    { color: var(--rv-text-muted); }
+.rv-overline {
+  font-size: var(--rv-fs-overline);
+  line-height: var(--rv-lh-overline);
+  font-weight: var(--rv-weight-semibold);
+  letter-spacing: var(--rv-ls-overline);
+  text-transform: uppercase;
+  color: var(--rv-text-muted);
+}
+.rv-figure {
+  font-family: var(--rv-font-title);
+  font-size: var(--rv-fs-figure);
+  line-height: var(--rv-lh-figure);
+  font-weight: var(--rv-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.rv-tabular { font-variant-numeric: tabular-nums; }
+
+/* Botones: cápsula de 48 px (52 px de ancho completo en móvil) */
+.rv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rv-space-2);
+  min-height: var(--rv-control-height);
+  min-width: var(--rv-touch-min);
+  padding: 0 var(--rv-space-5);
+  border: var(--rv-border-width-strong) solid transparent;
+  border-radius: var(--rv-radius-capsule);
+  font-family: var(--rv-font-text);
+  font-size: var(--rv-fs-button);
+  line-height: var(--rv-lh-button);
+  font-weight: var(--rv-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--rv-dur-fast) var(--rv-ease-out),
+    border-color var(--rv-dur-fast) var(--rv-ease-out),
+    color var(--rv-dur-fast) var(--rv-ease-out);
+}
+
+.rv-btn--primary {
+  background: var(--rv-accent);
+  color: var(--rv-on-accent);
+}
+.rv-btn--primary:hover,
+.rv-btn--primary:active { background: var(--rv-accent-hover); color: var(--rv-on-accent); }
+
+.rv-btn--secondary {
+  background: transparent;
+  border-color: var(--rv-border-strong);
+  color: var(--rv-text);
+}
+.rv-btn--secondary:hover { background: var(--rv-hover-surface); }
+
+.rv-btn--tertiary {
+  background: transparent;
+  color: var(--rv-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  padding-inline: var(--rv-space-3);
+}
+.rv-btn--tertiary:hover { color: var(--rv-link-hover); }
+
+.rv-btn--block { display: flex; width: 100%; }
+@media (max-width: 767.98px) {
+  .rv-btn--block { min-height: var(--rv-control-height-lg); }
+}
+
+.rv-btn:disabled,
+.rv-btn[aria-disabled="true"] {
+  background: var(--rv-disabled-bg);
+  border-color: transparent;
+  color: var(--rv-disabled-fg);
+  cursor: not-allowed;
+}
+
+/* Campos de formulario: 48 px, radio de 12 px */
+.rv-label {
+  display: block;
+  margin-bottom: var(--rv-space-2);
+  font-size: var(--rv-fs-small);
+  line-height: var(--rv-lh-small);
+  font-weight: var(--rv-weight-medium);
+  color: var(--rv-text);
+}
+.rv-input,
+.rv-select,
+.rv-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--rv-control-height);
+  padding: 0 var(--rv-space-4);
+  border: var(--rv-border-width-strong) solid var(--rv-border);
+  border-radius: var(--rv-radius-field);
+  background: var(--rv-bg);
+  color: var(--rv-text);
+  font-family: var(--rv-font-text);
+  font-size: var(--rv-fs-body);
+  line-height: var(--rv-lh-body);
+  transition: border-color var(--rv-dur-fast) var(--rv-ease-out);
+}
+.rv-textarea { padding-block: var(--rv-space-3); min-height: 120px; }
+.rv-input::placeholder,
+.rv-textarea::placeholder { color: var(--rv-text-muted); opacity: 1; }
+.rv-input:hover,
+.rv-select:hover,
+.rv-textarea:hover { border-color: var(--rv-border-strong); }
+.rv-input:focus-visible,
+.rv-select:focus-visible,
+.rv-textarea:focus-visible { border-color: var(--rv-focus-ring); outline: 2px solid var(--rv-focus-ring); outline-offset: 2px; }
+.rv-help { margin-top: var(--rv-space-2); font-size: var(--rv-fs-small); line-height: var(--rv-lh-small); color: var(--rv-text-muted); }
+
+/* Tarjeta: radio de 16 px, borde de 1 px, sombra muy sutil solo en tema claro */
+.rv-card {
+  box-sizing: border-box;
+  padding: var(--rv-space-5);
+  background: var(--rv-surface);
+  border: var(--rv-border-width) solid var(--rv-border);
+  border-radius: var(--rv-radius-card);
+  box-shadow: var(--rv-shadow-card);
+}
+.rv-card--inverse {
+  background: var(--rv-surface-inverse);
+  color: var(--rv-text-inverse);
+  border-color: transparent;
+}
+
+/* Etiqueta y filtro: cápsula de 32 px */
+.rv-chip {
+  display: inline-flex;
+  align-items: center;
+  height: var(--rv-chip-height);
+  padding: 0 14px;
+  border-radius: var(--rv-radius-capsule);
+  background: var(--rv-surface);
+  color: var(--rv-text);
+  font-size: var(--rv-fs-small);
+  line-height: 1;
+  font-weight: var(--rv-weight-medium);
+}
+.rv-chip--solid   { background: var(--rv-pizarra); color: var(--rv-blanco); }
+.rv-chip--outline { background: transparent; border: var(--rv-border-width-strong) solid var(--rv-border-strong); }
+.rv-chip--accent  { background: var(--rv-accent); color: var(--rv-on-accent); }
+
+/* Encabezado web */
+.rv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rv-space-5);
+  padding: var(--rv-space-4) var(--rv-margin-desktop);
+  background: var(--rv-bg);
+  border-bottom: var(--rv-border-width) solid var(--rv-border);
+}
+.rv-nav { display: flex; align-items: center; gap: var(--rv-space-6); font-weight: var(--rv-weight-medium); }
+.rv-nav a { text-decoration: none; color: var(--rv-text); }
+.rv-nav a:hover { color: var(--rv-link-hover); text-decoration: underline; }
+
+/* Barra de navegación inferior (móvil): hasta cuatro destinos en una cápsula */
+.rv-bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 64px;
+  margin: var(--rv-space-4);
+  padding: 0 var(--rv-space-2);
+  border-radius: var(--rv-radius-capsule);
+  background: var(--rv-nav-bg);
+}
+.rv-bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: var(--rv-touch-min-android);
+  padding: 0 var(--rv-space-2);
+  border: 0;
+  border-radius: var(--rv-radius-capsule);
+  background: transparent;
+  color: var(--rv-nav-fg);
+  font-family: var(--rv-font-text);
+  font-size: var(--rv-fs-caption);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--rv-dur-fast) var(--rv-ease-out);
+}
+.rv-bottom-nav__item[aria-current="page"],
+.rv-bottom-nav__item.is-active {
+  background: var(--rv-nav-active-bg);
+  color: var(--rv-nav-active-fg);
+  font-weight: var(--rv-weight-semibold);
+}
+
+/* Nodos: progreso de un diagnóstico (un nodo se enciende por paso) */
+.rv-nodes { display: inline-flex; align-items: center; gap: var(--rv-space-2); }
+.rv-node {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--rv-acero);
+  background: transparent;
+}
+.rv-node--done    { background: var(--rv-node-done); border-color: var(--rv-node-done); }
+.rv-node--current { background: var(--rv-coral); border-color: var(--rv-coral); }
+
+/* El salto: punto de acento que se desplaza entre dos nodos */
+.rv-hop {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--rv-coral);
+  animation: rv-hop var(--rv-dur-hop) var(--rv-ease-out) 1 both;
+}
+
+
+/* 11. PENDIENTES DE DEFINICIÓN -------------------------------------------
+   - Colores semánticos de estado (éxito, alerta, error): aún no definidos en
+     el manual. No usar rojo ni verde sin validarlos contra la paleta y el
+     contraste (4,5:1 para texto; 3:1 para elementos de interfaz).
+   - Equivalentes CMYK y Pantone para impresión.
+   - Confirmación de licencia de Sora e Inter para aplicaciones y materiales.
+   - Validación de contrastes con un verificador de accesibilidad.
+   ========================================================================== */

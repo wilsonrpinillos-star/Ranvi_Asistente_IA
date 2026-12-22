@@ -87,6 +87,7 @@ engine/ui/  interfaz HTML/JS/CSS sin dependencias ni scripts en línea (polític
 host/       app nativa de macOS en Swift: ventana, notch, Mail, Calendario, Llavero
 windows/    anfitrión de Windows en Python: ventana (pywebview), bandeja, Outlook (COM), Administrador de credenciales
 tests/      pruebas (unittest)
+landing/    página de presentación y descarga (HTML/CSS estáticos, sin dependencias)
 ```
 
 El motor y la interfaz son los mismos en los dos sistemas; cada anfitrión solo aporta lo propio del sistema (ventana, avisos, correo,
