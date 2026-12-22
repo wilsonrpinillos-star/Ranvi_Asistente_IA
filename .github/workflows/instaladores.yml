@@ -9,12 +9,18 @@ on:
       etiqueta:
         description: "Etiqueta del release al que se adjuntan (debe existir), p. ej. v1.0.1"
         required: true
+      plataformas:
+        description: "Qué instalador construir"
+        type: choice
+        options: [ambas, windows, mac]
+        default: ambas
 permissions:
   contents: write
 env:
   ETIQUETA: ${{ github.event.release.tag_name || inputs.etiqueta }}
 jobs:
   mac:
+    if: ${{ inputs.plataformas != 'windows' }}
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +33,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$ETIQUETA" dist/*-mac.dmg --clobber
   windows:
+    if: ${{ inputs.plataformas != 'mac' }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
