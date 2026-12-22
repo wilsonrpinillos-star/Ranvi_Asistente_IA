@@ -25,29 +25,49 @@ prepara cada cosa para trabajarla con [Claude](https://claude.ai). Funciona en *
 
 ## Instalar
 
+Descarga el instalador de tu sistema desde la [última versión](https://github.com/wilsonrpinillos-star/Ranvi_Asistente_IA/releases/latest). No necesitas Python, Xcode ni usar la terminal.
+
 ### macOS (13 o superior)
 
-1. Descarga `Ranvi_Asistente_IA-<versión>-mac.zip`, descomprímelo y arrastra la app a **Aplicaciones**.
-2. La primera vez, clic derecho → **Abrir** (la app está firmada de forma local, no notarizada).
-3. Concede los permisos que pida macOS (carpetas, Calendario, Mail) cuando lo pida; el panel *Salud de Ranvi* te guía.
+1. Descarga `Ranvi_Asistente_IA-<versión>-mac.dmg` y ábrelo con doble clic.
+2. Arrastra **Ranvi_Asistente_IA** sobre **Aplicaciones**.
+3. Abre la app desde Aplicaciones. La primera vez macOS pedirá confirmar que quieres abrirla (es gratuita y no está notarizada por Apple):
+   - **macOS 15 o posterior:** intenta abrirla y ve a *Ajustes del Sistema → Privacidad y seguridad → Abrir de todos modos*.
+   - **macOS 13 o 14:** clic derecho sobre la app → **Abrir** → **Abrir**.
+4. Concede los permisos que pida macOS (carpetas, Calendario, Mail) cuando lo pida; el panel *Salud de Ranvi* te guía.
 
-O compílala tú (solo necesitas las herramientas de línea de comandos de Apple: `xcode-select --install`):
-
-```bash
-./construir_app.sh                  # compila, prueba, firma con un certificado local e instala en /Aplicaciones
-RANVI_PUBLICO=1 ./construir_app.sh /ruta/destino   # compilación neutra para repartir (firma ad hoc)
-```
+Para desinstalar, arrastra la app a la Papelera.
 
 ### Windows (10 u 11) — beta sin validar
 
-Necesita Outlook de escritorio (clásico) para correo y calendario. Instrucciones y diferencias con el Mac en [`windows/LEEME.md`](windows/LEEME.md):
+1. Descarga `Ranvi_Asistente_IA-<versión>-windows-setup.exe` y ejecútalo. No pide permisos de administrador.
+2. Si aparece «Windows protegió su PC» (el instalador no está firmado), pulsa **Más información → Ejecutar de todas formas**.
+3. Sigue los pasos (puedes crear un acceso directo y elegir si abre al iniciar sesión) y pulsa **Abrir Ranvi**.
+
+Necesita Outlook de escritorio (clásico) para correo y calendario. Se desinstala desde *Configuración → Aplicaciones*. Más detalles y diferencias con el Mac en [`windows/LEEME.md`](windows/LEEME.md).
+
+> El código de Windows se probó solo en lo que no depende del sistema. Si lo pruebas en un Windows real, un reporte de lo que falle es oro.
+> También hay una copia portátil (`...-windows-portatil.zip`): descomprímela y abre `Ranvi.exe`.
+
+### Construir los instaladores tú mismo
+
+```bash
+./mac/construir_dmg.sh     # en un Mac con las herramientas de Apple (xcode-select --install) → dist/...-mac.dmg
+./construir_app.sh         # alternativa: compila, firma con un certificado local e instala directo en /Aplicaciones
+```
+
+```powershell
+.\windows\construir_windows.ps1    # en Windows con Python e Inno Setup 6 → dist\...-windows-setup.exe
+```
+
+Al publicar un *release* en GitHub, el flujo **instaladores** los construye y los adjunta solos (también se puede lanzar a mano desde *Actions*).
+
+### Para desarrolladores: ejecutar desde el código (Windows)
 
 ```powershell
 py -m pip install -r windows\requirements.txt
 py windows\ranvi_windows.py
 ```
-
-> El código de Windows se probó solo en lo que no depende del sistema. Si lo pruebas en un Windows real, un reporte de lo que falle es oro.
 
 ### Solo el motor y la interfaz (cualquier sistema)
 
@@ -85,7 +105,8 @@ hostiles (nombres con HTML y scripts) para comprobar que la interfaz no ejecuta 
 engine/     motor en Python 3.9+ (solo biblioteca estándar): reglas, plazos, correos, agenda, ajustes, servidor local
 engine/ui/  interfaz HTML/JS/CSS sin dependencias ni scripts en línea (política CSP estricta); isla.* es la isla de Windows
 host/       app nativa de macOS en Swift: ventana, notch, Mail, Calendario, Llavero
-windows/    anfitrión de Windows en Python: ventana (pywebview), bandeja, Outlook (COM), Administrador de credenciales
+mac/        construcción del instalador de Mac (.dmg)
+windows/    anfitrión de Windows en Python: ventana (pywebview), bandeja, Outlook (COM), Administrador de credenciales, instalador (Inno Setup)
 tests/      pruebas (unittest)
 landing/    página de presentación y descarga (HTML/CSS estáticos, sin dependencias)
 ```

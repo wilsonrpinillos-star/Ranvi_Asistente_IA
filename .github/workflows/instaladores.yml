@@ -1,0 +1,49 @@
+name: instaladores
+# Construye el instalador de Mac (.dmg) y el de Windows (.exe) y los adjunta a un release.
+# Se lanza solo al publicar un release, o a mano: Actions → instaladores → Run workflow (indica la etiqueta, p. ej. v1.0.1).
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      etiqueta:
+        description: "Etiqueta del release al que se adjuntan (debe existir), p. ej. v1.0.1"
+        required: true
+permissions:
+  contents: write
+env:
+  ETIQUETA: ${{ github.event.release.tag_name || inputs.etiqueta }}
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ETIQUETA }}
+      - name: Instalador de Mac (.dmg)
+        run: ./mac/construir_dmg.sh
+      - name: Adjuntar al release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$ETIQUETA" dist/*-mac.dmg --clobber
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ETIQUETA }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Instalador de Windows (.exe)
+        env:
+          RANVI_SIN_PRUEBAS: "1"   # las pruebas ya corren en el flujo «pruebas»
+          PYTHONUTF8: "1"
+        run: ./windows/construir_windows.ps1
+      - name: Adjuntar al release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$ETIQUETA" dist/*-windows-setup.exe dist/*-windows-portatil.zip --clobber

@@ -8,6 +8,10 @@ para la clave de Agentica. El motor (plazos, correos, reglas, ajustes) es el mis
 > La ventana, la bandeja, Outlook por COM y las credenciales **aún no se han probado en un Windows real**. Si algo falla, mira
 > `ranvi_windows.log` en `%APPDATA%\Ranvi_Asistente_IA`.
 
+## Instalar (lo normal)
+
+Descarga `Ranvi_Asistente_IA-<versión>-windows-setup.exe` del [último release](https://github.com/wilsonrpinillos-star/Ranvi_Asistente_IA/releases/latest) y ejecútalo. Si Windows muestra «Windows protegió su PC», pulsa *Más información → Ejecutar de todas formas* (el instalador no está firmado). Se instala solo para tu usuario, sin permisos de administrador, y se desinstala desde *Configuración → Aplicaciones*; tus datos no se borran.
+
 ## Ejecutar desde el código fuente
 
 ```powershell
@@ -21,7 +25,7 @@ py windows\ranvi_windows.py
 .\windows\construir_windows.ps1
 ```
 
-Deja `dist\Ranvi\Ranvi.exe` y `dist\Ranvi_Asistente_IA_Windows.zip` (y un instalador si tienes Inno Setup).
+Necesita Inno Setup 6. Deja `dist\Ranvi_Asistente_IA-<versión>-windows-setup.exe` (el instalador), `dist\Ranvi_Asistente_IA-<versión>-windows-portatil.zip` y la carpeta `dist\Ranvi\`.
 
 ## Dónde quedan tus datos
 

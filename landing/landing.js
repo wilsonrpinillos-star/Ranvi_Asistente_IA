@@ -149,8 +149,8 @@
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (rel) {
         var v = String(rel.tag_name || "").replace(/^v/, "");
-        [["mac", "#meta-mac", "#d-mac"], ["windows", "#meta-win", "#d-win"]].forEach(function (x) {
-          var a = (rel.assets || []).filter(function (s) { return s.name.indexOf("-" + x[0] + ".zip") > -1; })[0];
+        [["-mac.dmg", "#meta-mac", "#d-mac"], ["-windows-setup.exe", "#meta-win", "#d-win"]].forEach(function (x) {
+          var a = (rel.assets || []).filter(function (s) { return s.name.indexOf(x[0]) > -1; })[0];
           if (!a) return;
           $(x[1] + " .meta-t").textContent = "Versión " + v + " · " + mb(a.size);
           $(x[2]).setAttribute("href", a.browser_download_url);
