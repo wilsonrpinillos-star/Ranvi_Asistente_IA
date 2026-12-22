@@ -253,7 +253,7 @@ class Manejador(http.server.BaseHTTPRequestHandler):
                 return self._json(403, {"error": "no autorizado"})
             with ST.lock:
                 cf.recargar_si_cambio(ST.cfg)         # reglas.json editado a mano: se aplica sin reiniciar
-                return self._json(200, dict(vg.resumen(ST.cfg), ajustes_app=cf.para_app(ST.cfg)))
+                return self._json(200, dict(vg.resumen(ST.cfg), ajustes_app=dict(cf.para_app(ST.cfg), personaje_visual=_personaje_visual(ST.cfg))))
         return self._enviar(404, "no existe", "text/plain; charset=utf-8")
 
     # -- POST
@@ -578,7 +578,8 @@ class Manejador(http.server.BaseHTTPRequestHandler):
                                                                                 key=lambda kv: oc.norm(kv[1]))][:400]}
         if ruta == "/api/ui":                      # preferencias de la ventana: menú lateral contraído y tamaño del texto
             e = pz._leer(_ruta_ui(cfg), {})
-            return {"panel_contraido": bool(e.get("panel_contraido")), "zoom": e.get("zoom", 1.0), "tema": e.get("tema")}
+            return {"panel_contraido": bool(e.get("panel_contraido")), "zoom": e.get("zoom", 1.0), "tema": e.get("tema"),
+                    "personaje": _personaje_visual(cfg)}
         if ruta == "/api/ui/guardar":
             e = pz._leer(_ruta_ui(cfg), {})
             if "panel_contraido" in d:
@@ -592,8 +593,13 @@ class Manejador(http.server.BaseHTTPRequestHandler):
                 if d.get("tema") not in ("claro", "oscuro", None):
                     return {"error": "tema no válido"}
                 e["tema"] = d.get("tema")
+            if "personaje" in d:                   # «Personalizar a Ranvi»: qué cara usan la ventana y el notch
+                if d.get("personaje") not in PERSONAJES_VISUALES:
+                    return {"error": "personaje no válido"}
+                e["personaje"] = d.get("personaje")
             pz._escribir(_ruta_ui(cfg), e)
-            return {"ok": True, "panel_contraido": bool(e.get("panel_contraido")), "zoom": e.get("zoom", 1.0), "tema": e.get("tema")}
+            return {"ok": True, "panel_contraido": bool(e.get("panel_contraido")), "zoom": e.get("zoom", 1.0), "tema": e.get("tema"),
+                    "personaje": _personaje_visual(cfg)}
         if ruta == "/api/notas/resumen":
             return nt.resumen(cfg)
         if ruta == "/api/notas/crear":
@@ -659,6 +665,14 @@ class Manejador(http.server.BaseHTTPRequestHandler):
 
 def _ruta_ui(cfg):
     return os.path.join(os.path.dirname(cfg.ruta_estado), "ui.json")
+
+
+PERSONAJES_VISUALES = ("clasico", "lab")      # «Ranvi» (el de siempre) y «Ranvi Lab»
+
+
+def _personaje_visual(cfg):
+    v = pz._leer(_ruta_ui(cfg), {}).get("personaje")
+    return v if v in PERSONAJES_VISUALES else "clasico"
 
 
 def vigilar_padre():

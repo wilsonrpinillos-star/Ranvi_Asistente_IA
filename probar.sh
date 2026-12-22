@@ -21,7 +21,7 @@ for t in tests/test_*.py; do
 done
 if [ "$RAPIDO" = 0 ]; then
   total=$((total+1))
-  if salida=$(swiftc -typecheck host/{Modelo,Geometria,Personaje,RanviTrazos,IslaVista,Isla,Vigilante,Fuentes,Llavero}.swift host/main.swift -framework Cocoa -framework EventKit -framework ServiceManagement 2>&1) && ! echo "$salida" | grep -q "error:"; then
+  if salida=$(swiftc -typecheck host/{Modelo,Geometria,Personaje,RanviTrazos,PersonajeLab,RanviLabTrazos,IslaVista,Isla,Vigilante,Fuentes,Llavero}.swift host/main.swift -framework Cocoa -framework EventKit -framework ServiceManagement 2>&1) && ! echo "$salida" | grep -q "error:"; then
     printf "  ok      Swift (tipos)\n"
   else
     fallos=$((fallos+1)); printf "  FALLA   Swift (tipos)\n"; echo "$salida" | grep "error:" | head -20 | sed 's/^/          /'

@@ -8,6 +8,7 @@ function palComandos(){
   const c=[{t:"Mi día",g:"Inicio",k:"inicio hoy resumen urgente",f:()=>irInicio()}];
   document.querySelectorAll(".rq[data-fx]").forEach(b=>{const k=b.dataset.fx; if(CTX[k])c.push({t:CTX[k].t,g:grupo(k),k:CTX[k].sub||"",f:()=>abrirFuncion(k)})});
   c.push({t:"Ajustes y reglas",g:"Ir a",k:"configuracion preferencias jornada seguridad reglas",f:()=>abrirFuncion("ajustes")});
+  c.push({t:"Personalizar a Ranvi",g:"Ir a",k:"personaje cara avatar ranvi lab apariencia gafas barba cabello",f:()=>abrirFuncion("personalizar")});
   c.push(
     {t:"Nueva nota",g:"Acción",k:"apunte recordatorio tarea escribir",f:()=>{abrirFuncion("notas");setTimeout(()=>$("#notaTexto")&&$("#notaTexto").focus(),60)}},
     {t:"Revisar correo ahora",g:"Acción",k:"mail correos por responder plazos",f:()=>{abrirFuncion("correos");revisarCorreo()}},

@@ -31,6 +31,8 @@ struct RanviVista: View {
     var bote: Int = 0
     var fps: Double = 24
     var tiempoFijo: Double? = nil          // para capturas estáticas (sin animación)
+    /// Qué cara se dibuja (Ajustes → Personalizar a Ranvi).
+    var visual: PersonajeVisual = .clasico
 
     @State private var ojosCerrados = false
     @State private var pulso = false
@@ -65,7 +67,10 @@ struct RanviVista: View {
     }
 
     private func lienzo(_ t: Double, _ cerrar: Bool) -> some View {
-        Canvas { g, size in Ranvi.dibujar(&g, size, gesto: gesto, mirada: mirada, t: t, cerrar: cerrar) }
+        Canvas { g, size in
+            if visual == .lab { RanviLab.dibujar(&g, size, gesto: gesto, mirada: mirada, t: t, cerrar: cerrar) }
+            else { Ranvi.dibujar(&g, size, gesto: gesto, mirada: mirada, t: t, cerrar: cerrar) }
+        }
     }
 }
 

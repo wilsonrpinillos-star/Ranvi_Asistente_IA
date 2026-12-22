@@ -11,6 +11,7 @@ const GRUPOS={plazos:["plazos","agenda","resumen"],correos:["correos","esperando
 const GRUPO_DE={};Object.keys(GRUPOS).forEach(g=>GRUPOS[g].forEach(k=>GRUPO_DE[k]=g));
 function abrirFuncion(n){
   if(n==="inicio"){irInicio();return}
+  if(n==="personalizar"){abrirAjustes("personalizar");return}      // «Personalizar a Ranvi» vive en Ajustes
   if(n==="recientes")n="buscar";                 // Recientes vive dentro de Buscar (lo que se ve antes de escribir)
   if(!["organizar","buscar","plazos","soltar","agenda","recientes","resumen","correos","esperando","limpieza","notas","equipo","salud","ajustes"].includes(n))return;
   document.body.classList.remove("panel-abierto");
@@ -64,7 +65,7 @@ $("#fxToggle").addEventListener("mouseenter",()=>{if(!MENU.contraido)return;cons
 $("#fxToggle").addEventListener("mouseleave",ocultarTip);
 document.querySelectorAll(".rq").forEach(b=>{b.addEventListener("mouseenter",()=>mostrarTip(b));b.addEventListener("focus",()=>{if(b.matches(":focus-visible"))mostrarTip(b)});b.addEventListener("mouseleave",ocultarTip);b.addEventListener("blur",ocultarTip)});
 $("#funciones").addEventListener("scroll",ocultarTip);
-api("/api/ui",{}).then(r=>{if(r&&!r.error&&r.panel_contraido)ponerMenu(true,false)});
+api("/api/ui",{}).then(r=>{if(r&&!r.error&&r.panel_contraido)ponerMenu(true,false);if(r&&!r.error&&(r.personaje==="lab"||r.personaje==="clasico"))ranviVisual(r.personaje)});
 $("#btnPanel").onclick=()=>document.body.classList.toggle("panel-abierto");
 /* cajón de funciones (ventana estrecha): se cierra con Esc o tocando fuera */
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("panel-abierto")&&!document.querySelector("dialog[open]"))document.body.classList.remove("panel-abierto")});

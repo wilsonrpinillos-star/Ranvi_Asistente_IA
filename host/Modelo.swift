@@ -300,6 +300,10 @@ final class ModeloIsla: ObservableObject {
     // MARK: Ranvi: reacciones (como el personaje de Coucou)
     /// Gesto pasajero que se superpone al de la fase (feliz, sorpresa, amor…).
     @Published var reaccion: GestoRanvi?
+    /// Qué cara usa Ranvi (Ajustes → Personalizar a Ranvi). El motor es la fuente; aquí se recuerda para el arranque.
+    @Published var visual: PersonajeVisual = PersonajeVisual(rawValue: UserDefaults.standard.string(forKey: "personajeVisual") ?? "") ?? .clasico {
+        didSet { UserDefaults.standard.set(visual.rawValue, forKey: "personajeVisual") }
+    }
     /// Hacia dónde mira Ranvi (-1…1). La calcula el controlador con la posición del ratón.
     @Published var mirada: CGPoint = .zero
     /// Cambia en cada reacción: Ranvi da un saltito.
