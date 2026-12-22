@@ -25,4 +25,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Tipos de Swift
-        run: swiftc -typecheck host/{Modelo,Geometria,Personaje,RanviTrazos,IslaVista,Isla,Vigilante,Fuentes,Llavero}.swift host/main.swift -framework Cocoa -framework EventKit -framework ServiceManagement
+        run: swiftc -typecheck host/{Modelo,Geometria,Personaje,RanviTrazos,PersonajeLab,RanviLabTrazos,IslaVista,Isla,Vigilante,Fuentes,Llavero}.swift host/main.swift -framework Cocoa -framework EventKit -framework ServiceManagement

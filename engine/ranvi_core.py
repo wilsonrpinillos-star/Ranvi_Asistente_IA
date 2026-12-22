@@ -243,12 +243,12 @@ class Indice:
             for d in sorted(dirs):
                 if d in CODE_DIRS or d.startswith(".") or d.endswith(".app"):
                     continue
-                reld = os.path.join(rel_root, d) if rel_root else d
+                reld = rel_root + "/" + d if rel_root else d       # siempre «/» (os.path.join mezclaba «/» y «\\» en Windows)
                 z = cfg.zona(reld)
                 if z == "protegida":
                     continue
                 permitidos.append(d)
-                if z == "libre" and reld.count(os.sep) <= 5:
+                if z == "libre" and reld.count("/") <= 5:
                     self.existentes.append(nfc(reld))
                     if d != cfg.carpeta_dup:
                         self.carpetas.append(nfc(reld))
