@@ -137,7 +137,7 @@
   if (!("IntersectionObserver" in window) || reducir) $$(".cifra").forEach(function (e) { e.textContent = e.getAttribute("data-n"); });
 
   /* ---------- Versión y tamaño reales desde el último release, con esqueleto mientras llegan ---------- */
-  var REPO = "usuario-star/Ranvi_Asistente_IA";
+  var REPO = "wilsonrpinillos-star/Ranvi_Asistente_IA";
   function mb(b) { return (b / 1048576).toFixed(1).replace(".", ",") + " MB"; }
   var metas = [$("#meta-mac"), $("#meta-win")].filter(Boolean);
   if (window.fetch && metas.length) {
